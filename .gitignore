@@ -5,3 +5,15 @@ coverage
 dist
 .prisma
 .DS_Store
+.venv
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.next/
+.ingestion-staging/
+test-results/
+playwright-report/
+*.tsbuildinfo
+apps/api/*.egg-info/

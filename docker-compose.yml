@@ -10,7 +10,6 @@ services:
       - "55432:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
-      - ./prisma/setup.sql:/docker-entrypoint-initdb.d/setup.sql
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U postgres -d rag"]
       interval: 5s
@@ -35,13 +34,104 @@ services:
       - "5673:5672"
       - "15673:15672"
     environment:
-      RABBITMQ_DEFAULT_USER: guest
-      RABBITMQ_DEFAULT_PASS: guest
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER:-rag}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD:-local-development-only}
     healthcheck:
       test: ["CMD", "rabbitmq-diagnostics", "ping"]
       interval: 10s
       timeout: 5s
       retries: 5
 
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    container_name: rag_api
+    environment:
+      ENVIRONMENT: ${ENVIRONMENT:-development}
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:-}
+      JWT_ISSUER: ${JWT_ISSUER:-codebase-intelligence-api}
+      JWT_AUDIENCE: ${JWT_AUDIENCE:-codebase-intelligence-client}
+      ACCESS_TOKEN_MINUTES: ${ACCESS_TOKEN_MINUTES:-15}
+      REFRESH_TOKEN_DAYS: ${REFRESH_TOKEN_DAYS:-30}
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-http://localhost:3000}
+      INGESTION_STAGING_DIR: /var/lib/codebase/staging
+      DATABASE_URL: postgresql+asyncpg://postgres:postgres@postgres:5432/rag
+      REDIS_URL: redis://redis:6379/0
+      RABBITMQ_URL: amqp://${RABBITMQ_USER:-rag}:${RABBITMQ_PASSWORD:-local-development-only}@rabbitmq:5672/
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_GENERATION_MODEL: ${GEMINI_GENERATION_MODEL:-gemini-3-flash-preview}
+      GEMINI_INPUT_COST_PER_MILLION_USD: ${GEMINI_INPUT_COST_PER_MILLION_USD:-}
+      GEMINI_OUTPUT_COST_PER_MILLION_USD: ${GEMINI_OUTPUT_COST_PER_MILLION_USD:-}
+      MISTRAL_API_KEY: ${MISTRAL_API_KEY:-}
+      MISTRAL_EMBEDDING_MODEL: ${MISTRAL_EMBEDDING_MODEL:-mistral-embed}
+      MISTRAL_EMBEDDING_DIMENSIONS: ${MISTRAL_EMBEDDING_DIMENSIONS:-1024}
+      MISTRAL_EMBEDDING_COST_PER_MILLION_USD: ${MISTRAL_EMBEDDING_COST_PER_MILLION_USD:-}
+      EVAL_FIXTURE_ROOT: /app/eval/fixtures/codebase
+    ports:
+      - "8000:8000"
+    volumes:
+      - ingestion_staging:/var/lib/codebase/staging
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/ready').read()"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  worker:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile.worker
+    container_name: rag_worker
+    environment:
+      INGESTION_STAGING_DIR: /var/lib/codebase/staging
+      DATABASE_URL: postgresql+asyncpg://postgres:postgres@postgres:5432/rag
+      REDIS_URL: redis://redis:6379/0
+      RABBITMQ_URL: amqp://${RABBITMQ_USER:-rag}:${RABBITMQ_PASSWORD:-local-development-only}@rabbitmq:5672/
+      MISTRAL_API_KEY: ${MISTRAL_API_KEY:-}
+      MISTRAL_EMBEDDING_MODEL: ${MISTRAL_EMBEDDING_MODEL:-mistral-embed}
+      MISTRAL_EMBEDDING_DIMENSIONS: ${MISTRAL_EMBEDDING_DIMENSIONS:-1024}
+      MISTRAL_EMBEDDING_COST_PER_MILLION_USD: ${MISTRAL_EMBEDDING_COST_PER_MILLION_USD:-}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    volumes:
+      - ingestion_staging:/var/lib/codebase/staging
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8001/health').read()"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  client:
+    build:
+      context: ./apps/client
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:8000}
+    container_name: rag_client
+    ports:
+      - "3000:3000"
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:3000/login >/dev/null || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
 volumes:
   pgdata:
+  ingestion_staging:
