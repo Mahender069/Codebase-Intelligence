@@ -20,6 +20,7 @@ from app.agent.types import (
 from app.db.session import AsyncSessionLocal
 from app.graph.service import expand_graph, find_symbol, get_callees, get_callers
 from app.models import RepositoryRecord
+from app.providers.local import LocalHashEmbeddingProvider
 from app.providers.mistral import MistralEmbeddingProvider, MistralProviderError
 from app.repositories.history import search_repository_history
 from app.retrieval.types import RetrievalFilters
@@ -52,7 +53,10 @@ def _repo_citation_url(repository: RepositoryRecord) -> str | None:
 
 
 class DatabaseAgentToolGateway:
-    def __init__(self, embedding_provider: MistralEmbeddingProvider | None = None) -> None:
+    def __init__(
+        self,
+        embedding_provider: MistralEmbeddingProvider | LocalHashEmbeddingProvider | None = None,
+    ) -> None:
         self._embedding_provider = embedding_provider
 
     async def execute(

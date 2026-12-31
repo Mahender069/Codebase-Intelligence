@@ -37,8 +37,25 @@ def recall_at_k(
 ) -> float | None:
     if not evidence:
         return None
-    found = sum(1 for expected in evidence if any(overlaps(expected, hit) for hit in retrieved[:k]))
+    found = sum(
+        1
+        for expected in evidence
+        if any(overlaps(expected, hit) for hit in retrieved[:k])
+    )
     return found / len(evidence)
+
+
+def precision_at_k(
+    evidence: Sequence[EvidenceSpan],
+    retrieved: Sequence[EvidenceSpan],
+    k: int,
+) -> float | None:
+    if k < 1:
+        raise ValueError("k must be positive")
+    if not evidence:
+        return None
+    found = sum(1 for hit in retrieved[:k] if relevant(hit, evidence))
+    return found / k
 
 
 def reciprocal_rank(

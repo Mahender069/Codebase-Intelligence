@@ -1,0 +1,5380 @@
+{
+  "schema_version": 1,
+  "config": "A",
+  "retrieval": "dense",
+  "chunking": "size-based",
+  "dataset": {
+    "path": "eval/datasets/starter.jsonl",
+    "version": "starter-v1",
+    "count": 40,
+    "distribution": {
+      "cross_file": 6,
+      "direct_lookup": 10,
+      "explanation": 8,
+      "multi_hop": 6,
+      "unanswerable": 10
+    },
+    "answerable_count": 30,
+    "unanswerable_count": 10
+  },
+  "index": {
+    "status": "indexed",
+    "repository": "fixture-codebase",
+    "chunk_count": 7,
+    "embedding_model": "jina-code-embeddings-0.5b",
+    "embedding_dimensions": 896,
+    "embedding_tokens": 985,
+    "estimated_cost_usd": null,
+    "indexing_ms": 1081.9150999996054
+  },
+  "metrics": {
+    "recall_at_1": {
+      "value": 0.7305555555555557,
+      "numerator": 21.91666666666667,
+      "denominator": 30,
+      "sample_count": 30
+    },
+    "recall_at_5": {
+      "value": 1.0,
+      "numerator": 30.0,
+      "denominator": 30,
+      "sample_count": 30
+    },
+    "recall_at_10": {
+      "value": 1.0,
+      "numerator": 30.0,
+      "denominator": 30,
+      "sample_count": 30
+    },
+    "mrr": {
+      "value": 0.9444444444444444,
+      "numerator": 28.333333333333332,
+      "denominator": 30,
+      "sample_count": 30
+    },
+    "precision_at_5": {
+      "value": 0.27333333333333343,
+      "numerator": 8.200000000000003,
+      "denominator": 30,
+      "sample_count": 30
+    },
+    "ndcg_at_10": {
+      "value": 0.899146216952076,
+      "numerator": 26.97438650856228,
+      "denominator": 30,
+      "sample_count": 30
+    },
+    "faithfulness": {
+      "value": 1.0,
+      "numerator": 81.0,
+      "denominator": 81,
+      "sample_count": 81
+    },
+    "citation_accuracy": {
+      "value": 0.9047619047619048,
+      "numerator": 38.0,
+      "denominator": 42,
+      "sample_count": 42
+    },
+    "answer_correctness": {
+      "value": 1.0,
+      "numerator": 40.0,
+      "denominator": 40,
+      "sample_count": 40
+    },
+    "answer_relevancy": {
+      "value": 1.0,
+      "numerator": 40.0,
+      "denominator": 40,
+      "sample_count": 40
+    },
+    "refusal_accuracy": {
+      "value": 0.725,
+      "numerator": 29.0,
+      "denominator": 40,
+      "sample_count": 40
+    },
+    "latency_ms": {
+      "mean": 2608.323685000505,
+      "median": 2572.082600003341,
+      "sample_count": 40,
+      "denominator": 40
+    },
+    "first_token_latency_ms": {
+      "mean": 1398.0087795250483,
+      "sample_count": 40,
+      "denominator": 40
+    },
+    "token_usage": {
+      "input_tokens": 96521,
+      "input_sample_count": 40,
+      "output_tokens": 6907,
+      "output_sample_count": 40
+    },
+    "estimated_cost_usd": {
+      "total": null,
+      "sample_count": 0,
+      "denominator": 0
+    },
+    "judge": {
+      "models": [
+        "gemini-3-flash-preview+nvidia/nemotron-3.5-super-vl-120b-a12b"
+      ],
+      "rubric": {
+        "version": "answer-correctness-v1",
+        "scale": "0-4",
+        "criteria": [
+          "Correctness against the reference answer",
+          "Coverage of required facts",
+          "No unsupported claims"
+        ]
+      },
+      "settings_sample_count": 40,
+      "settings": {
+        "temperature": 0.1,
+        "max_output_tokens": 768,
+        "response_mime_type": "application/json"
+      }
+    },
+    "query_models": {
+      "embedding": [
+        "jina-code-embeddings-0.5b"
+      ],
+      "embedding_dimensions": [
+        896
+      ],
+      "generation": [
+        "gemini-3-flash-preview+nvidia/nemotron-3.5-super-vl-120b-a12b"
+      ]
+    }
+  },
+  "samples": [
+    {
+      "id": "q01",
+      "type": "direct_lookup",
+      "answerable": true,
+      "evidence": [
+        {
+          "path": "app/config.py",
+          "start_line": 3,
+          "end_line": 3
+        }
+      ],
+      "retrieved": [
+        {
+          "path": "app/config.py",
+          "start_line": 1,
+          "end_line": 16
+        },
+        {
+          "path": "app/worker.py",
+          "start_line": 1,
+          "end_line": 15
+        },
+        {
+          "path": "app/agent.py",
+          "start_line": 1,
+          "end_line": 18
+        },
+        {
+          "path": "app/embedding.py",
+          "start_line": 1,
+          "end_line": 20
+        },
+        {
+          "path": "app/storage.py",
+          "start_line": 1,
+          "end_line": 16
+        },
+        {
+          "path": "app/retrieval.py",
+          "start_line": 1,
+          "end_line": 26
+        },
+        {
+          "path": "app/indexing.py",
+          "start_line": 1,
+          "end_line": 23
+        }
+      ],
+      "retrieved_details": [
+        {
+          "id": "5a765694360ff574f287",
+          "path": "app/config.py",
+          "start_line": 1,
+          "end_line": 16,
+          "score": 0.26565828
+        },
+        {
+          "id": "bab38303abd85180f60d",
+          "path": "app/worker.py",
+          "start_line": 1,
+          "end_line": 15,
+          "score": 0.13664236
+        },
+        {
+          "id": "1629980bf82978ace82a",
+          "path": "app/agent.py",
+          "start_line": 1,
+          "end_line": 18,
+          "score": 0.05702649
+        },
+        {
+          "id": "19e4c4b88ae0fa4a82bb",
+          "path": "app/embedding.py",
+          "start_line": 1,
+          "end_line": 20,
+          "score": -0.00278974
+        },
+        {
+          "id": "b2867bac68246798bb83",
+          "path": "app/storage.py",
+          "start_line": 1,
+          "end_line": 16,
+          "score": -0.03705128
+        },
+        {
+          "id": "3f3967126d2997819921",
+          "path": "app/retrieval.py",
+          "start_line": 1,
+          "end_line": 26,
+          "score": -0.03924325
+        },
+        {
+          "id": "7733659fe5e8bc0ddf34",
+          "path": "app/indexing.py",
+          "start_line": 1,
+          "end_line": 23,
+          "score": -0.09171304
+        }
+      ],
+      "citations": [
+        {
+          "path": "app/config.py",
+          "start_line": 1,
+          "end_line": 16
+        }
+      ],
+      "claim_assessments": [
+        true
+      ],
+      "refusal_detected": false,
+      "answer": "12 seconds",
+      "answer_correctness_score": 1.0,
+      "answer_relevancy_score": 1.0,
+      "judge_model": "gemini-3-flash-preview+nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "models": {
+        "embedding": "jina-code-embeddings-0.5b",
+        "embedding_dimensions": 896,
+        "generation": "gemini-3-flash-preview+nvidia/nemotron-3.5-super-vl-120b-a12b"
+      },
+      "latency_ms": 1927.0535000250675,
+      "first_token_ms": 764.0701279997302,
+      "input_tokens": 965,
+      "output_tokens": 35,
+      "embedding_tokens": 10,
+      "judge_input_tokens": 1165,
+      "judge_output_tokens": 45,
+      "estimated_cost_usd": null,
+      "judge_cost_usd": null
+    },
+    {
+      "id": "q02",
+      "type": "direct_lookup",
+      "answerable": true,
+      "evidence": [
+        {
+          "path": "app/config.py",
+          "start_line": 4,
+          "end_line": 4
+        }
+      ],
+      "retrieved": [
+        {
+          "path": "app/worker.py",
+          "start_line": 1,
+          "end_line": 15
+        },
+        {
+          "path": "app/agent.py",
+          "start_line": 1,
+          "end_line": 18
+        },
+        {
+          "path": "app/config.py",
+          "start_line": 1,
+          "end_line": 16
+        },
+        {
+          "path": "app/retrieval.py",
+          "start_line": 1,
+          "end_line": 26
+        },
+        {
+          "path": "app/embedding.py",
+          "start_line": 1,
+          "end_line": 20
+        },
+        {
+          "path": "app/storage.py",
+          "start_line": 1,
+          "end_line": 16
+        },
+        {
+          "path": "app/indexing.py",
+          "start_line": 1,
+          "end_line": 23
+        }
+      ],
+      "retrieved_details": [
+        {
+          "id": "bab38303abd85180f60d",
+          "path": "app/worker.py",
+          "start_line": 1,
+          "end_line": 15,
+          "score": 0.36829659
+        },
+        {
+          "id": "1629980bf82978ace82a",
+          "path": "app/agent.py",
+          "start_line": 1,
+          "end_line": 18,
+          "score": 0.36245747
+        },
+        {
+          "id": "5a765694360ff574f287",
+          "path": "app/config.py",
+          "start_line": 1,
+          "end_line": 16,
+          "score": 0.3437425
+        },
+        {
+          "id": "3f3967126d2997819921",
+          "path": "app/retrieval.py",
+          "start_line": 1,
+          "end_line": 26,
+          "score": 0.07438677
+        },
+        {
+          "id": "19e4c4b88ae0fa4a82bb",
+          "path": "app/embedding.py",
+          "start_line": 1,
+          "end_line": 20,
+          "score": -0.02703925
+        },
+        {
+          "id": "b2867bac68246798bb83",
+          "path": "app/storage.py",
+          "start_line": 1,
+          "end_line": 16,
+          "score": -0.04388435
+        },
+        {
+          "id": "7733659fe5e8bc0ddf34",
+          "path": "app/indexing.py",
+          "start_line": 1,
+          "end_line": 23,
+          "score": -0.07874057
+        }
+      ],
+      "citations": [
+        {
+          "path": "app/config.py",
+          "start_line": 1,
+          "end_line": 16
+        }
+      ],
+      "claim_assessments": [
+        true
+      ],
+      "refusal_detected": false,
+      "answer": "3",
+      "answer_correctness_score": 1.0,
+      "answer_relevancy_score": 1.0,
+      "judge_model": "gemini-3-flash-preview+nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "models": {
+        "embedding": "jina-code-embeddings-0.5b",
+        "embedding_dimensions": 896,
+        "generation": "gemini-3-flash-preview+nvidia/nemotron-3.5-super-vl-120b-a12b"
+      },
+      "latency_ms": 2506.2197000079323,
+      "first_token_ms": 938.0219600006967,
+      "input_tokens": 1061,
+      "output_tokens": 33,
+      "embedding_tokens": 14,
+      "judge_input_tokens": 1259,
+      "judge_output_tokens": 44,
+      "estimated_cost_usd": null,
+      "judge_cost_usd": null
+    },
+    {
+      "id": "q03",
+      "type": "direct_lookup",
+      "answerable": true,
+      "evidence": [
+        {
+          "path": "app/config.py",
+          "start_line": 5,
+          "end_line": 5
+        }
+      ],
+      "retrieved": [
+        {
+          "path": "app/config.py",
+          "start_line": 1,
+          "end_line": 16
+        },
+        {
+          "path": "app/embedding.py",
+          "start_line": 1,
+          "end_line": 20
+        },
+        {
+          "path": "app/indexing.py",
+          "start_line": 1,
+          "end_line": 23
+        },
+        {
+          "path": "app/retrieval.py",
+          "start_line": 1,
+          "end_line": 26
+        },
+        {
+          "path": "app/storage.py",
+          "start_line": 1,
+          "end_line": 16
+        },
+        {
+          "path": "app/agent.py",
+          "start_line": 1,
+          "end_line": 18
+        },
+        {
+          "path": "app/worker.py",
+          "start_line": 1,
+          "end_line": 15
+        }
+      ],
+      "retrieved_details": [
+        {
+          "id": "5a765694360ff574f287",
+          "path": "app/config.py",
+          "start_line": 1,
+          "end_line": 16,
+          "score": 0.54007088
+        },
+        {
+          "id": "19e4c4b88ae0fa4a82bb",
+          "path": "app/embedding.py",
+          "start_line": 1,
+          "end_line": 20,
+          "score": 0.50146559
+        },
+        {
+          "id": "7733659fe5e8bc0ddf34",
+          "path": "app/indexing.py",
+          "start_line": 1,
+          "end_line": 23,
+          "score": 0.32981888
+        },
+        {
+          "id": "3f3967126d2997819921",
+          "path": "app/retrieval.py",
+          "start_line": 1,
+          "end_line": 26,
+          "score": 0.2378378
+        },
+        {
+          "id": "b2867bac68246798bb83",
+          "path": "app/storage.py",
+          "start_line": 1,
+          "end_line": 16,
+          "score": 0.17174011
+        },
+        {
+          "id": "1629980bf82978ace82a",
+          "path": "app/agent.py",
+          "start_line": 1,
+          "end_line": 18,
+          "score": 0.10649049
+        },
+        {
+          "id": "bab38303abd85180f60d",
+          "path": "app/worker.py",
+          "start_line": 1,
+          "end_line": 15,
+          "score": 0.09036431
+        }
+      ],
+      "citations": [
+        {
+          "path": "app/config.py",
+          "start_line": 1,
+          "end_line": 16
+        }
+      ],
+      "claim_assessments": [
+        true
+      ],
+      "refusal_detected": false,
+      "answer": "1024",
+      "answer_correctness_score": 1.0,
+      "answer_relevancy_score": 1.0,
+      "judge_model": "gemini-3-flash-preview+nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "models": {
+        "embedding": "jina-code-embeddings-0.5b",
+        "embedding_dimensions": 896,
+        "generation": "gemini-3-flash-preview+nvidia/nemotron-3.5-super-vl-120b-a12b"
+      },
+      "latency_ms": 1955.9913000266533,
+      "first_token_ms": 840.2603079994151,
+      "input_tokens": 1044,
+      "output_tokens": 36,
+      "embedding_tokens": 13,
+      "judge_input_tokens": 1258,
+      "judge_output_tokens": 47,
+      "estimated_cost_usd": null,
+      "judge_cost_usd": null
+    },
+    {
+      "id": "q04",
+      "type": "direct_lookup",
+      "answerable": true,
+      "evidence": [
+        {
+          "path": "app/config.py",
+          "start_line": 6,
+          "end_line": 6
+        }
+      ],
+      "retrieved": [
+        {
+          "path": "app/embedding.py",
+          "start_line": 1,
+          "end_line": 20
+        },
+        {
+          "path": "app/config.py",
+          "start_line": 1,
+          "end_line": 16
+        },
+        {
+          "path": "app/indexing.py",
+          "start_line": 1,
+          "end_line": 23
+        },
+        {
+          "path": "app/retrieval.py",
+          "start_line": 1,
+          "end_line": 26
+        },
+        {
+          "path": "app/worker.py",
+          "start_line": 1,
+          "end_line": 15
+        },
+        {
+          "path": "app/agent.py",
+          "start_line": 1,
+          "end_line": 18
+        },
+        {
+          "path": "app/storage.py",
+          "start_line": 1,
+          "end_line": 16
+        }
+      ],
+      "retrieved_details": [
+        {
+          "id": "19e4c4b88ae0fa4a82bb",
+          "path": "app/embedding.py",
+          "start_line": 1,
+          "end_line": 20,
+          "score": 0.61171476
+        },
+        {
+          "id": "5a765694360ff574f287",
+          "path": "app/config.py",
+          "start_line": 1,
+          "end_line": 16,
+          "score": 0.44653527
+        },
+        {
+          "id": "7733659fe5e8bc0ddf34",
+          "path": "app/indexing.py",
+          "start_line": 1,
+          "end_line": 23,
+          "score": 0.21877211
+        },
+        {
+          "id": "3f3967126d2997819921",
+          "path": "app/retrieval.py",
+          "start_line": 1,
+          "end_line": 26,
+          "score": 0.16074315
+        },
+        {
+          "id": "bab38303abd85180f60d",
+          "path": "app/worker.py",
+          "start_line": 1,
+          "end_line": 15,
+          "score": 0.11230799
+        },
+        {
+          "id": "1629980bf82978ace82a",
+          "path": "app/agent.py",
+          "start_line": 1,
+          "end_line": 18,
+          "score": 0.07549818
+        },
+        {
+          "id": "b2867bac68246798bb83",
+          "path": "app/storage.py",
+          "start_line": 1,
+          "end_line": 16,
+          "score": 0.05617452
+        }
+      ],
+      "citations": [
+        {
+          "path": "app/config.py",
+          "start_line": 1,
+          "end_line": 16
+        }
+      ],
+      "claim_assessments": [
+        true
+      ],
+      "refusal_detected": false,
+      "answer": "gemini",
+      "answer_correctness_score": 1.0,
+      "answer_relevancy_score": 1.0,
+      "judge_model": "gemini-3-flash-preview+nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "models": {
+        "embedding": "jina-code-embeddings-0.5b",
+        "embedding_dimensions": 896,
+        "generation": "gemini-3-flash-preview+nvidia/nemotron-3.5-super-vl-120b-a12b"
+      },
+      "latency_ms": 2535.6861000182107,
+      "first_token_ms": 1113.3414070000072,
+      "input_tokens": 1087,
+      "output_tokens": 34,
+      "embedding_tokens": 14,
+      "judge_input_tokens": 1293,
+      "judge_output_tokens": 44,
+      "estimated_cost_usd": null,
+      "judge_cost_usd": null
+    },
+    {
+      "id": "q05",
+      "type": "direct_lookup",
+      "answerable": true,
+      "evidence": [
+        {
+          "path": "app/config.py",
+          "start_line": 7,
+          "end_line": 7
+        }
+      ],
+      "retrieved": [
+        {
+          "path": "app/config.py",
+          "start_line": 1,
+          "end_line": 16
+        },
+        {
+          "path": "app/embedding.py",
+          "start_line": 1,
+          "end_line": 20
+        },
+        {
+          "path": "app/worker.py",
+          "start_line": 1,
+          "end_line": 15
+        },
+        {
+          "path": "app/agent.py",
+          "start_line": 1,
+          "end_line": 18
+        },
+        {
+          "path": "app/indexing.py",
+          "start_line": 1,
+          "end_line": 23
+        },
+        {
+          "path": "app/retrieval.py",
+          "start_line": 1,
+          "end_line": 26
+        },
+        {
+          "path": "app/storage.py",
+          "start_line": 1,
+          "end_line": 16
+        }
+      ],
+      "retrieved_details": [
+        {
+          "id": "5a765694360ff574f287",
+          "path": "app/config.py",
+          "start_line": 1,
+          "end_line": 16,
+          "score": 0.35973932
+        },
+        {
+          "id": "19e4c4b88ae0fa4a82bb",
+          "path": "app/embedding.py",
+          "start_line": 1,
+          "end_line": 20,
+          "score": 0.35550499
+        },
+        {
+          "id": "bab38303abd85180f60d",
+          "path": "app/worker.py",
+          "start_line": 1,
+          "end_line": 15,
+          "score": 0.13715592
+        },
+        {
+          "id": "1629980bf82978ace82a",
+          "path": "app/agent.py",
+          "start_line": 1,
+          "end_line": 18,
+          "score": 0.10768334
+        },
+        {
+          "id": "7733659fe5e8bc0ddf34",
+          "path": "app/indexing.py",
+          "start_line": 1,
+          "end_line": 23,
+          "score": 0.09088555
+        },
+        {
+          "id": "3f3967126d2997819921",
+          "path": "app/retrieval.py",
+          "start_line": 1,
+          "end_line": 26,
+          "score": 0.08349078
+        },
+        {
+          "id": "b2867bac68246798bb83",
+          "path": "app/storage.py",
+          "start_line": 1,
+          "end_line": 16,
+          "score": -0.0030262
+        }
+      ],
+      "citations": [
+        {
+          "path": "app/config.py",
+          "start_line": 1,
+          "end_line": 16
+        }
+      ],
+      "claim_assessments": [
+        true
+      ],
+      "refusal_detected": false,
+      "answer": "mistral",
+      "answer_correctness_score": 1.0,
+      "answer_relevancy_score": 1.0,
+      "judge_model": "gemini-3-flash-preview+nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "models": {
+        "embedding": "jina-code-embeddings-0.5b",
+        "embedding_dimensions": 896,
+        "generation": "gemini-3-flash-preview+nvidia/nemotron-3.5-super-vl-120b-a12b"
+      },
+      "latency_ms": 2047.598699980881,
+      "first_token_ms": 842.282021999381,
+      "input_tokens": 1077,
+      "output_tokens": 34,
+      "embedding_tokens": 13,
+      "judge_input_tokens": 1281,
+      "judge_output_tokens": 46,
+      "estimated_cost_usd": null,
+      "judge_cost_usd": null
+    },
+    {
+      "id": "q06",
+      "type": "direct_lookup",
+      "answerable": true,
+      "evidence": [
+        {
+          "path": "app/config.py",
+          "start_line": 10,
+          "end_line": 12
+        }
+      ],
+      "retrieved": [
+        {
+          "path": "app/config.py",
+          "start_line": 1,
+          "end_line": 16
+        },
+        {
+          "path": "app/worker.py",
+          "start_line": 1,
+          "end_line": 15
+        },
+        {
+          "path": "app/agent.py",
+          "start_line": 1,
+          "end_line": 18
+        },
+        {
+          "path": "app/retrieval.py",
+          "start_line": 1,
+          "end_line": 26
+        },
+        {
+          "path": "app/storage.py",
+          "start_line": 1,
+          "end_line": 16
+        },
+        {
+          "path": "app/embedding.py",
+          "start_line": 1,
+          "end_line": 20
+        },
+        {
+          "path": "app/indexing.py",
+          "start_line": 1,
+          "end_line": 23
+        }
+      ],
+      "retrieved_details": [
+        {
+          "id": "5a765694360ff574f287",
+          "path": "app/config.py",
+          "start_line": 1,
+          "end_line": 16,
+          "score": 0.39374056
+        },
+        {
+          "id": "bab38303abd85180f60d",
+          "path": "app/worker.py",
+          "start_line": 1,
+          "end_line": 15,
+          "score": 0.36324164
+        },
+        {
+          "id": "1629980bf82978ace82a",
+          "path": "app/agent.py",
+          "start_line": 1,
+          "end_line": 18,
+          "score": 0.24631093
+        },
+        {
+          "id": "3f3967126d2997819921",
+          "path": "app/retrieval.py",
+          "start_line": 1,
+          "end_line": 26,
+          "score": 0.06858741
+        },
+        {
+          "id": "b2867bac68246798bb83",
+          "path": "app/storage.py",
+          "start_line": 1,
+          "end_line": 16,
+          "score": -0.02943326
+        },
+        {
+          "id": "19e4c4b88ae0fa4a82bb",
+          "path": "app/embedding.py",
+          "start_line": 1,
+          "end_line": 20,
+          "score": -0.05033065
+        },
+        {
+          "id": "7733659fe5e8bc0ddf34",
+          "path": "app/indexing.py",
+          "start_line": 1,
+          "end_line": 23,
+          "score": -0.08073068
+        }
+      ],
+      "citations": [
+        {
+          "path": "app/config.py",
+          "start_line": 1,
+          "end_line": 16
+        }
+      ],
+      "claim_assessments": [
+        true
+      ],
+      "refusal_detected": false,
+      "answer": "30",
+      "answer_correctness_score": 1.0,
+      "answer_relevancy_score": 1.0,
+      "judge_model": "gemini-3-flash-preview+nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "models": {
+        "embedding": "jina-code-embeddings-0.5b",
+        "embedding_dimensions": 896,
+        "generation": "gemini-3-flash-preview+nvidia/nemotron-3.5-super-vl-120b-a12b"
+      },
+      "latency_ms": 2399.0438999899197,
+      "first_token_ms": 1088.7436399998478,
+      "input_tokens": 1003,
+      "output_tokens": 34,
+      "embedding_tokens": 16,
+      "judge_input_tokens": 1202,
+      "judge_output_tokens": 51,
+      "estimated_cost_usd": null,
+      "judge_cost_usd": null
+    },
+    {
+      "id": "q07",
+      "type": "direct_lookup",
+      "answerable": true,
+      "evidence": [
+        {
+          "path": "app/config.py",
+          "start_line": 14,
+          "end_line": 15
+        }
+      ],
+      "retrieved": [
+        {
+          "path": "app/config.py",
+          "start_line": 1,
+          "end_line": 16
+        },
+        {
+          "path": "app/embedding.py",
+          "start_line": 1,
+          "end_line": 20
+        },
+        {
+          "path": "app/indexing.py",
+          "start_line": 1,
+          "end_line": 23
+        },
+        {
+          "path": "app/retrieval.py",
+          "start_line": 1,
+          "end_line": 26
+        },
+        {
+          "path": "app/storage.py",
+          "start_line": 1,
+          "end_line": 16
+        },
+        {
+          "path": "app/agent.py",
+          "start_line": 1,
+          "end_line": 18
+        },
+        {
+          "path": "app/worker.py",
+          "start_line": 1,
+          "end_line": 15
+        }
+      ],
+      "retrieved_details": [
+        {
+          "id": "5a765694360ff574f287",
+          "path": "app/config.py",
+          "start_line": 1,
+          "end_line": 16,
+          "score": 0.52970977
+        },
+        {
+          "id": "19e4c4b88ae0fa4a82bb",
+          "path": "app/embedding.py",
+          "start_line": 1,
+          "end_line": 20,
+          "score": 0.48161474
+        },
+        {
+          "id": "7733659fe5e8bc0ddf34",
+          "path": "app/indexing.py",
+          "start_line": 1,
+          "end_line": 23,
+          "score": 0.24810456
+        },
+        {
+          "id": "3f3967126d2997819921",
+          "path": "app/retrieval.py",
+          "start_line": 1,
+          "end_line": 26,
+          "score": 0.16179606
+        },
+        {
+          "id": "b2867bac68246798bb83",
+          "path": "app/storage.py",
+          "start_line": 1,
+          "end_line": 16,
+          "score": 0.10618284
+        },
+        {
+          "id": "1629980bf82978ace82a",
+          "path": "app/agent.py",
+          "start_line": 1,
+          "end_line": 18,
+          "score": 0.06882928
+        },
+        {
+          "id": "bab38303abd85180f60d",
+          "path": "app/worker.py",
+          "start_line": 1,
+          "end_line": 15,
+          "score": 0.03410822
+        }
+      ],
+      "citations": [
+        {
+          "path": "app/config.py",
+          "start_line": 1,
+          "end_line": 16
+        }
+      ],
+      "claim_assessments": [
+        true
+      ],
+      "refusal_detected": false,
+      "answer": "The embedding validation helper accepts a vector when its length equals EMBEDDING_DIMENSIONS (1024).",
+      "answer_correctness_score": 1.0,
+      "answer_relevancy_score": 1.0,
+      "judge_model": "gemini-3-flash-preview+nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "models": {
+        "embedding": "jina-code-embeddings-0.5b",
+        "embedding_dimensions": 896,
+        "generation": "gemini-3-flash-preview+nvidia/nemotron-3.5-super-vl-120b-a12b"
+      },
+      "latency_ms": 2263.816999999108,
+      "first_token_ms": 1244.3921989997762,
+      "input_tokens": 1048,
+      "output_tokens": 58,
+      "embedding_tokens": 15,
+      "judge_input_tokens": 1284,
+      "judge_output_tokens": 63,
+      "estimated_cost_usd": null,
+      "judge_cost_usd": null
+    },
+    {
+      "id": "q08",
+      "type": "direct_lookup",
+      "answerable": true,
+      "evidence": [
+        {
+          "path": "app/embedding.py",
+          "start_line": 9,
+          "end_line": 12
+        }
+      ],
+      "retrieved": [
+        {
+          "path": "app/embedding.py",
+          "start_line": 1,
+          "end_line": 20
+        },
+        {
+          "path": "app/agent.py",
+          "start_line": 1,
+          "end_line": 18
+        },
+        {
+          "path": "app/retrieval.py",
+          "start_line": 1,
+          "end_line": 26
+        },
+        {
+          "path": "app/indexing.py",
+          "start_line": 1,
+          "end_line": 23
+        },
+        {
+          "path": "app/config.py",
+          "start_line": 1,
+          "end_line": 16
+        },
+        {
+          "path": "app/storage.py",
+          "start_line": 1,
+          "end_line": 16
+        },
+        {
+          "path": "app/worker.py",
+          "start_line": 1,
+          "end_line": 15
+        }
+      ],
+      "retrieved_details": [
+        {
+          "id": "19e4c4b88ae0fa4a82bb",
+          "path": "app/embedding.py",
+          "start_line": 1,
+          "end_line": 20,
+          "score": 0.43363349
+        },
+        {
+          "id": "1629980bf82978ace82a",
+          "path": "app/agent.py",
+          "start_line": 1,
+          "end_line": 18,
+          "score": 0.26715079
+        },
+        {
+          "id": "3f3967126d2997819921",
+          "path": "app/retrieval.py",
+          "start_line": 1,
+          "end_line": 26,
+          "score": 0.25049921
+        },
+        {
+          "id": "7733659fe5e8bc0ddf34",
+          "path": "app/indexing.py",
+          "start_line": 1,
+          "end_line": 23,
+          "score": 0.20066861
+        },
+        {
+          "id": "5a765694360ff574f287",
+          "path": "app/config.py",
+          "start_line": 1,
+          "end_line": 16,
+          "score": 0.1807464
+        },
+        {
+          "id": "b2867bac68246798bb83",
+          "path": "app/storage.py",
+          "start_line": 1,
+          "end_line": 16,
+          "score": 0.17805147
+        },
+        {
+          "id": "bab38303abd85180f60d",
+          "path": "app/worker.py",
+          "start_line": 1,
+          "end_line": 15,
+          "score": 0.17610413
+        }
+      ],
+      "citations": [
+        {
+          "path": "app/embedding.py",
+          "start_line": 1,
+          "end_line": 20
+        }
+      ],
+      "claim_assessments": [
+        true
+      ],
+      "refusal_detected": false,
+      "answer": "embed_batch",
+      "answer_correctness_score": 1.0,
+      "answer_relevancy_score": 1.0,
+      "judge_model": "gemini-3-flash-preview+nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "models": {
+        "embedding": "jina-code-embeddings-0.5b",
+        "embedding_dimensions": 896,
+        "generation": "gemini-3-flash-preview+nvidia/nemotron-3.5-super-vl-120b-a12b"
+      },
+      "latency_ms": 2260.1240999938454,
+      "first_token_ms": 897.1825790004004,
+      "input_tokens": 1127,
+      "output_tokens": 32,
+      "embedding_tokens": 15,
+      "judge_input_tokens": 1345,
+      "judge_output_tokens": 46,
+      "estimated_cost_usd": null,
+      "judge_cost_usd": null
+    },
+    {
+      "id": "q09",
+      "type": "direct_lookup",
+      "answerable": true,
+      "evidence": [
+        {
+          "path": "app/indexing.py",
+          "start_line": 8,
+          "end_line": 9
+        }
+      ],
+      "retrieved": [
+        {
+          "path": "app/indexing.py",
+          "start_line": 1,
+          "end_line": 23
+        },
+        {
+          "path": "app/config.py",
+          "start_line": 1,
+          "end_line": 16
+        },
+        {
+          "path": "app/embedding.py",
+          "start_line": 1,
+          "end_line": 20
+        },
+        {
+          "path": "app/worker.py",
+          "start_line": 1,
+          "end_line": 15
+        },
+        {
+          "path": "app/agent.py",
+          "start_line": 1,
+          "end_line": 18
+        },
+        {
+          "path": "app/retrieval.py",
+          "start_line": 1,
+          "end_line": 26
+        },
+        {
+          "path": "app/storage.py",
+          "start_line": 1,
+          "end_line": 16
+        }
+      ],
+      "retrieved_details": [
+        {
+          "id": "7733659fe5e8bc0ddf34",
+          "path": "app/indexing.py",
+          "start_line": 1,
+          "end_line": 23,
+          "score": 0.21919744
+        },
+        {
+          "id": "5a765694360ff574f287",
+          "path": "app/config.py",
+          "start_line": 1,
+          "end_line": 16,
+          "score": 0.18798397
+        },
+        {
+          "id": "19e4c4b88ae0fa4a82bb",
+          "path": "app/embedding.py",
+          "start_line": 1,
+          "end_line": 20,
+          "score": 0.10576387
+        },
+        {
+          "id": "bab38303abd85180f60d",
+          "path": "app/worker.py",
+          "start_line": 1,
+          "end_line": 15,
+          "score": 0.09343658
+        },
+        {
+          "id": "1629980bf82978ace82a",
+          "path": "app/agent.py",
+          "start_line": 1,
+          "end_line": 18,
+          "score": 0.08770443
+        },
+        {
+          "id": "3f3967126d2997819921",
+          "path": "app/retrieval.py",
+          "start_line": 1,
+          "end_line": 26,
+          "score": 0.05509758
+        },
+        {
+          "id": "b2867bac68246798bb83",
+          "path": "app/storage.py",
+          "start_line": 1,
+          "end_line": 16,
+          "score": 0.04813329
+        }
+      ],
+      "citations": [
+        {
+          "path": "app/indexing.py",
+          "start_line": 1,
+          "end_line": 23
+        }
+      ],
+      "claim_assessments": [
+        true
+      ],
+      "refusal_detected": false,
+      "answer": "80 and 12",
+      "answer_correctness_score": 1.0,
+      "answer_relevancy_score": 1.0,
+      "judge_model": "gemini-3-flash-preview+nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "models": {
+        "embedding": "jina-code-embeddings-0.5b",
+        "embedding_dimensions": 896,
+        "generation": "gemini-3-flash-preview+nvidia/nemotron-3.5-super-vl-120b-a12b"
+      },
+      "latency_ms": 2575.297800009139,
+      "first_token_ms": 1117.8869229997872,
+      "input_tokens": 1075,
+      "output_tokens": 36,
+      "embedding_tokens": 12,
+      "judge_input_tokens": 1291,
+      "judge_output_tokens": 51,
+      "estimated_cost_usd": null,
+      "judge_cost_usd": null
+    },
+    {
+      "id": "q10",
+      "type": "direct_lookup",
+      "answerable": true,
+      "evidence": [
+        {
+          "path": "app/worker.py",
+          "start_line": 3,
+          "end_line": 4
+        }
+      ],
+      "retrieved": [
+        {
+          "path": "app/worker.py",
+          "start_line": 1,
+          "end_line": 15
+        },
+        {
+          "path": "app/agent.py",
+          "start_line": 1,
+          "end_line": 18
+        },
+        {
+          "path": "app/config.py",
+          "start_line": 1,
+          "end_line": 16
+        },
+        {
+          "path": "app/retrieval.py",
+          "start_line": 1,
+          "end_line": 26
+        },
+        {
+          "path": "app/indexing.py",
+          "start_line": 1,
+          "end_line": 23
+        },
+        {
+          "path": "app/storage.py",
+          "start_line": 1,
+          "end_line": 16
+        },
+        {
+          "path": "app/embedding.py",
+          "start_line": 1,
+          "end_line": 20
+        }
+      ],
+      "retrieved_details": [
+        {
+          "id": "bab38303abd85180f60d",
+          "path": "app/worker.py",
+          "start_line": 1,
+          "end_line": 15,
+          "score": 0.45723281
+        },
+        {
+          "id": "1629980bf82978ace82a",
+          "path": "app/agent.py",
+          "start_line": 1,
+          "end_line": 18,
+          "score": 0.17334758
+        },
+        {
+          "id": "5a765694360ff574f287",
+          "path": "app/config.py",
+          "start_line": 1,
+          "end_line": 16,
+          "score": 0.00679831
+        },
+        {
+          "id": "3f3967126d2997819921",
+          "path": "app/retrieval.py",
+          "start_line": 1,
+          "end_line": 26,
+          "score": 0.0039967
+        },
+        {
+          "id": "7733659fe5e8bc0ddf34",
+          "path": "app/indexing.py",
+          "start_line": 1,
+          "end_line": 23,
+          "score": -0.00373926
+        },
+        {
+          "id": "b2867bac68246798bb83",
+          "path": "app/storage.py",
+          "start_line": 1,
+          "end_line": 16,
+          "score": -0.03239583
+        },
+        {
+          "id": "19e4c4b88ae0fa4a82bb",
+          "path": "app/embedding.py",
+          "start_line": 1,
+          "end_line": 20,
+          "score": -0.0343692
+        }
+      ],
+      "citations": [
+        {
+          "path": "app/worker.py",
+          "start_line": 1,
+          "end_line": 15
+        }
+      ],
+      "claim_assessments": [
+        true
+      ],
+      "refusal_detected": false,
+      "answer": "indexing.dead",
+      "answer_correctness_score": 1.0,
+      "answer_relevancy_score": 1.0,
+      "judge_model": "gemini-3-flash-preview+nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "models": {
+        "embedding": "jina-code-embeddings-0.5b",
+        "embedding_dimensions": 896,
+        "generation": "gemini-3-flash-preview+nvidia/nemotron-3.5-super-vl-120b-a12b"
+      },
+      "latency_ms": 2570.576700003585,
+      "first_token_ms": 1123.2516509999186,
+      "input_tokens": 1102,
+      "output_tokens": 34,
+      "embedding_tokens": 12,
+      "judge_input_tokens": 1314,
+      "judge_output_tokens": 47,
+      "estimated_cost_usd": null,
+      "judge_cost_usd": null
+    },
+    {
+      "id": "q11",
+      "type": "explanation",
+      "answerable": true,
+      "evidence": [
+        {
+          "path": "app/config.py",
+          "start_line": 10,
+          "end_line": 12
+        }
+      ],
+      "retrieved": [
+        {
+          "path": "app/config.py",
+          "start_line": 1,
+          "end_line": 16
+        },
+        {
+          "path": "app/worker.py",
+          "start_line": 1,
+          "end_line": 15
+        },
+        {
+          "path": "app/agent.py",
+          "start_line": 1,
+          "end_line": 18
+        },
+        {
+          "path": "app/retrieval.py",
+          "start_line": 1,
+          "end_line": 26
+        },
+        {
+          "path": "app/embedding.py",
+          "start_line": 1,
+          "end_line": 20
+        },
+        {
+          "path": "app/storage.py",
+          "start_line": 1,
+          "end_line": 16
+        },
+        {
+          "path": "app/indexing.py",
+          "start_line": 1,
+          "end_line": 23
+        }
+      ],
+      "retrieved_details": [
+        {
+          "id": "5a765694360ff574f287",
+          "path": "app/config.py",
+          "start_line": 1,
+          "end_line": 16,
+          "score": 0.38234143
+        },
+        {
+          "id": "bab38303abd85180f60d",
+          "path": "app/worker.py",
+          "start_line": 1,
+          "end_line": 15,
+          "score": 0.35635476
+        },
+        {
+          "id": "1629980bf82978ace82a",
+          "path": "app/agent.py",
+          "start_line": 1,
+          "end_line": 18,
+          "score": 0.24337997
+        },
+        {
+          "id": "3f3967126d2997819921",
+          "path": "app/retrieval.py",
+          "start_line": 1,
+          "end_line": 26,
+          "score": 0.07290873
+        },
+        {
+          "id": "19e4c4b88ae0fa4a82bb",
+          "path": "app/embedding.py",
+          "start_line": 1,
+          "end_line": 20,
+          "score": 0.02424518
+        },
+        {
+          "id": "b2867bac68246798bb83",
+          "path": "app/storage.py",
+          "start_line": 1,
+          "end_line": 16,
+          "score": -0.01208998
+        },
+        {
+          "id": "7733659fe5e8bc0ddf34",
+          "path": "app/indexing.py",
+          "start_line": 1,
+          "end_line": 23,
+          "score": -0.05155539
+        }
+      ],
+      "citations": [
+        {
+          "path": "app/config.py",
+          "start_line": 1,
+          "end_line": 16
+        }
+      ],
+      "claim_assessments": [
+        true,
+        true
+      ],
+      "refusal_detected": false,
+      "answer": "The retry delay is bounded by capping the exponential backoff at 30 seconds. For a zero-based retry attempt, the delay is computed as 2 raised to the attempt number, then clamped to a maximum of 30 seconds using min(2**attempt, 30).",
+      "answer_correctness_score": 1.0,
+      "answer_relevancy_score": 1.0,
+      "judge_model": "gemini-3-flash-preview+nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "models": {
+        "embedding": "jina-code-embeddings-0.5b",
+        "embedding_dimensions": 896,
+        "generation": "gemini-3-flash-preview+nvidia/nemotron-3.5-super-vl-120b-a12b"
+      },
+      "latency_ms": 2273.1539999949746,
+      "first_token_ms": 1232.0269890005875,
+      "input_tokens": 1064,
+      "output_tokens": 92,
+      "embedding_tokens": 16,
+      "judge_input_tokens": 1330,
+      "judge_output_tokens": 106,
+      "estimated_cost_usd": null,
+      "judge_cost_usd": null
+    },
+    {
+      "id": "q12",
+      "type": "explanation",
+      "answerable": true,
+      "evidence": [
+        {
+          "path": "app/config.py",
+          "start_line": 13,
+          "end_line": 15
+        }
+      ],
+      "retrieved": [
+        {
+          "path": "app/config.py",
+          "start_line": 1,
+          "end_line": 16
+        },
+        {
+          "path": "app/embedding.py",
+          "start_line": 1,
+          "end_line": 20
+        },
+        {
+          "path": "app/indexing.py",
+          "start_line": 1,
+          "end_line": 23
+        },
+        {
+          "path": "app/retrieval.py",
+          "start_line": 1,
+          "end_line": 26
+        },
+        {
+          "path": "app/storage.py",
+          "start_line": 1,
+          "end_line": 16
+        },
+        {
+          "path": "app/agent.py",
+          "start_line": 1,
+          "end_line": 18
+        },
+        {
+          "path": "app/worker.py",
+          "start_line": 1,
+          "end_line": 15
+        }
+      ],
+      "retrieved_details": [
+        {
+          "id": "5a765694360ff574f287",
+          "path": "app/config.py",
+          "start_line": 1,
+          "end_line": 16,
+          "score": 0.5096448
+        },
+        {
+          "id": "19e4c4b88ae0fa4a82bb",
+          "path": "app/embedding.py",
+          "start_line": 1,
+          "end_line": 20,
+          "score": 0.48157691
+        },
+        {
+          "id": "7733659fe5e8bc0ddf34",
+          "path": "app/indexing.py",
+          "start_line": 1,
+          "end_line": 23,
+          "score": 0.32322672
+        },
+        {
+          "id": "3f3967126d2997819921",
+          "path": "app/retrieval.py",
+          "start_line": 1,
+          "end_line": 26,
+          "score": 0.22220091
+        },
+        {
+          "id": "b2867bac68246798bb83",
+          "path": "app/storage.py",
+          "start_line": 1,
+          "end_line": 16,
+          "score": 0.17163196
+        },
+        {
+          "id": "1629980bf82978ace82a",
+          "path": "app/agent.py",
+          "start_line": 1,
+          "end_line": 18,
+          "score": 0.09061453
+        },
+        {
+          "id": "bab38303abd85180f60d",
+          "path": "app/worker.py",
+          "start_line": 1,
+          "end_line": 15,
+          "score": 0.03975822
+        }
+      ],
+      "citations": [
+        {
+          "path": "app/config.py",
+          "start_line": 1,
+          "end_line": 16
+        }
+      ],
+      "claim_assessments": [
+        true,
+        true,
+        true
+      ],
+      "refusal_detected": false,
+      "answer": "The fixture checks whether an embedding vector has the expected size by calling embedding_is_valid(vector), which returns True if len(vector) equals EMBEDDING_DIMENSIONS (1024).",
+      "answer_correctness_score": 1.0,
+      "answer_relevancy_score": 1.0,
+      "judge_model": "gemini-3-flash-preview+nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "models": {
+        "embedding": "jina-code-embeddings-0.5b",
+        "embedding_dimensions": 896,
+        "generation": "gemini-3-flash-preview+nvidia/nemotron-3.5-super-vl-120b-a12b"
+      },
+      "latency_ms": 2706.882200000109,
+      "first_token_ms": 1406.0795999994298,
+      "input_tokens": 1054,
+      "output_tokens": 73,
+      "embedding_tokens": 18,
+      "judge_input_tokens": 1300,
+      "judge_output_tokens": 111,
+      "estimated_cost_usd": null,
+      "judge_cost_usd": null
+    },
+    {
+      "id": "q13",
+      "type": "explanation",
+      "answerable": true,
+      "evidence": [
+        {
+          "path": "app/embedding.py",
+          "start_line": 15,
+          "end_line": 16
+        }
+      ],
+      "retrieved": [
+        {
+          "path": "app/embedding.py",
+          "start_line": 1,
+          "end_line": 20
+        },
+        {
+          "path": "app/agent.py",
+          "start_line": 1,
+          "end_line": 18
+        },
+        {
+          "path": "app/config.py",
+          "start_line": 1,
+          "end_line": 16
+        },
+        {
+          "path": "app/worker.py",
+          "start_line": 1,
+          "end_line": 15
+        },
+        {
+          "path": "app/storage.py",
+          "start_line": 1,
+          "end_line": 16
+        },
+        {
+          "path": "app/indexing.py",
+          "start_line": 1,
+          "end_line": 23
+        },
+        {
+          "path": "app/retrieval.py",
+          "start_line": 1,
+          "end_line": 26
+        }
+      ],
+      "retrieved_details": [
+        {
+          "id": "19e4c4b88ae0fa4a82bb",
+          "path": "app/embedding.py",
+          "start_line": 1,
+          "end_line": 20,
+          "score": 0.26140291
+        },
+        {
+          "id": "1629980bf82978ace82a",
+          "path": "app/agent.py",
+          "start_line": 1,
+          "end_line": 18,
+          "score": 0.22721974
+        },
+        {
+          "id": "5a765694360ff574f287",
+          "path": "app/config.py",
+          "start_line": 1,
+          "end_line": 16,
+          "score": 0.18280303
+        },
+        {
+          "id": "bab38303abd85180f60d",
+          "path": "app/worker.py",
+          "start_line": 1,
+          "end_line": 15,
+          "score": 0.17453006
+        },
+        {
+          "id": "b2867bac68246798bb83",
+          "path": "app/storage.py",
+          "start_line": 1,
+          "end_line": 16,
+          "score": 0.12905265
+        },
+        {
+          "id": "7733659fe5e8bc0ddf34",
+          "path": "app/indexing.py",
+          "start_line": 1,
+          "end_line": 23,
+          "score": 0.10151335
+        },
+        {
+          "id": "3f3967126d2997819921",
+          "path": "app/retrieval.py",
+          "start_line": 1,
+          "end_line": 26,
+          "score": 0.09399704
+        }
+      ],
+      "citations": [
+        {
+          "path": "app/embedding.py",
+          "start_line": 1,
+          "end_line": 20
+        },
+        {
+          "path": "app/config.py",
+          "start_line": 1,
+          "end_line": 16
+        }
+      ],
+      "claim_assessments": [
+        true,
+        true
+      ],
+      "refusal_detected": false,
+      "answer": "The batch validation helper checks that every vector in the provided sequence has a length equal to EMBEDDING_DIMENSIONS (1024). It returns True only if all vectors match that dimension; otherwise it returns False.",
+      "answer_correctness_score": 1.0,
+      "answer_relevancy_score": 1.0,
+      "judge_model": "gemini-3-flash-preview+nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "models": {
+        "embedding": "jina-code-embeddings-0.5b",
+        "embedding_dimensions": 896,
+        "generation": "gemini-3-flash-preview+nvidia/nemotron-3.5-super-vl-120b-a12b"
+      },
+      "latency_ms": 2611.4457999938168,
+      "first_token_ms": 1570.0778380005431,
+      "input_tokens": 970,
+      "output_tokens": 98,
+      "embedding_tokens": 12,
+      "judge_input_tokens": 1216,
+      "judge_output_tokens": 94,
+      "estimated_cost_usd": null,
+      "judge_cost_usd": null
+    },
+    {
+      "id": "q14",
+      "type": "explanation",
+      "answerable": true,
+      "evidence": [
+        {
+          "path": "app/embedding.py",
+          "start_line": 19,
+          "end_line": 20
+        }
+      ],
+      "retrieved": [
+        {
+          "path": "app/embedding.py",
+          "start_line": 1,
+          "end_line": 20
+        },
+        {
+          "path": "app/config.py",
+          "start_line": 1,
+          "end_line": 16
+        },
+        {
+          "path": "app/worker.py",
+          "start_line": 1,
+          "end_line": 15
+        },
+        {
+          "path": "app/storage.py",
+          "start_line": 1,
+          "end_line": 16
+        },
+        {
+          "path": "app/indexing.py",
+          "start_line": 1,
+          "end_line": 23
+        },
+        {
+          "path": "app/agent.py",
+          "start_line": 1,
+          "end_line": 18
+        },
+        {
+          "path": "app/retrieval.py",
+          "start_line": 1,
+          "end_line": 26
+        }
+      ],
+      "retrieved_details": [
+        {
+          "id": "19e4c4b88ae0fa4a82bb",
+          "path": "app/embedding.py",
+          "start_line": 1,
+          "end_line": 20,
+          "score": 0.38619176
+        },
+        {
+          "id": "5a765694360ff574f287",
+          "path": "app/config.py",
+          "start_line": 1,
+          "end_line": 16,
+          "score": 0.21889154
+        },
+        {
+          "id": "bab38303abd85180f60d",
+          "path": "app/worker.py",
+          "start_line": 1,
+          "end_line": 15,
+          "score": 0.13386208
+        },
+        {
+          "id": "b2867bac68246798bb83",
+          "path": "app/storage.py",
+          "start_line": 1,
+          "end_line": 16,
+          "score": 0.10964161
+        },
+        {
+          "id": "7733659fe5e8bc0ddf34",
+          "path": "app/indexing.py",
+          "start_line": 1,
+          "end_line": 23,
+          "score": 0.0930917
+        },
+        {
+          "id": "1629980bf82978ace82a",
+          "path": "app/agent.py",
+          "start_line": 1,
+          "end_line": 18,
+          "score": 0.07895137
+        },
+        {
+          "id": "3f3967126d2997819921",
+          "path": "app/retrieval.py",
+          "start_line": 1,
+          "end_line": 26,
+          "score": 0.0745181
+        }
+      ],
+      "citations": [
+        {
+          "path": "app/embedding.py",
+          "start_line": 1,
+          "end_line": 20
+        }
+      ],
+      "claim_assessments": [
+        true,
+        true
+      ],
+      "refusal_detected": false,
+      "answer": "Provider identity is represented as a string combining the provider's model name and the embedding dimensions, formatted as \"{model_name}:{EMBEDDING_DIMENSIONS}\".",
+      "answer_correctness_score": 1.0,
+      "answer_relevancy_score": 1.0,
+      "judge_model": "gemini-3-flash-preview+nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "models": {
+        "embedding": "jina-code-embeddings-0.5b",
+        "embedding_dimensions": 896,
+        "generation": "gemini-3-flash-preview+nvidia/nemotron-3.5-super-vl-120b-a12b"
+      },
+      "latency_ms": 2576.1415000015404,
+      "first_token_ms": 1156.3352670000313,
+      "input_tokens": 992,
+      "output_tokens": 67,
+      "embedding_tokens": 10,
+      "judge_input_tokens": 1239,
+      "judge_output_tokens": 84,
+      "estimated_cost_usd": null,
+      "judge_cost_usd": null
+    },
+    {
+      "id": "q15",
+      "type": "explanation",
+      "answerable": true,
+      "evidence": [
+        {
+          "path": "app/indexing.py",
+          "start_line": 16,
+          "end_line": 18
+        }
+      ],
+      "retrieved": [
+        {
+          "path": "app/indexing.py",
+          "start_line": 1,
+          "end_line": 23
+        },
+        {
+          "path": "app/config.py",
+          "start_line": 1,
+          "end_line": 16
+        },
+        {
+          "path": "app/embedding.py",
+          "start_line": 1,
+          "end_line": 20
+        },
+        {
+          "path": "app/retrieval.py",
+          "start_line": 1,
+          "end_line": 26
+        },
+        {
+          "path": "app/worker.py",
+          "start_line": 1,
+          "end_line": 15
+        },
+        {
+          "path": "app/storage.py",
+          "start_line": 1,
+          "end_line": 16
+        },
+        {
+          "path": "app/agent.py",
+          "start_line": 1,
+          "end_line": 18
+        }
+      ],
+      "retrieved_details": [
+        {
+          "id": "7733659fe5e8bc0ddf34",
+          "path": "app/indexing.py",
+          "start_line": 1,
+          "end_line": 23,
+          "score": 0.31785238
+        },
+        {
+          "id": "5a765694360ff574f287",
+          "path": "app/config.py",
+          "start_line": 1,
+          "end_line": 16,
+          "score": 0.2015868
+        },
+        {
+          "id": "19e4c4b88ae0fa4a82bb",
+          "path": "app/embedding.py",
+          "start_line": 1,
+          "end_line": 20,
+          "score": 0.20103599
+        },
+        {
+          "id": "3f3967126d2997819921",
+          "path": "app/retrieval.py",
+          "start_line": 1,
+          "end_line": 26,
+          "score": 0.17867488
+        },
+        {
+          "id": "bab38303abd85180f60d",
+          "path": "app/worker.py",
+          "start_line": 1,
+          "end_line": 15,
+          "score": 0.13860197
+        },
+        {
+          "id": "b2867bac68246798bb83",
+          "path": "app/storage.py",
+          "start_line": 1,
+          "end_line": 16,
+          "score": 0.09342995
+        },
+        {
+          "id": "1629980bf82978ace82a",
+          "path": "app/agent.py",
+          "start_line": 1,
+          "end_line": 18,
+          "score": 0.07708107
+        }
+      ],
+      "citations": [
+        {
+          "path": "app/indexing.py",
+          "start_line": 1,
+          "end_line": 23
+        },
+        {
+          "path": "app/config.py",
+          "start_line": 1,
+          "end_line": 16
+        }
+      ],
+      "claim_assessments": [
+        true,
+        true,
+        true
+      ],
+      "refusal_detected": false,
+      "answer": "When a vector has an invalid dimension, the indexer raises a ValueError with the message \"invalid embedding dimensions\" before saving anything. It validates the vector using embedding_is_valid(vector), which returns True only if len(vector) equals EMBEDDING_DIMENSIONS (1024). If validation fails, indexing stops immediately and no digest is computed or stored.",
+      "answer_correctness_score": 1.0,
+      "answer_relevancy_score": 1.0,
+      "judge_model": "gemini-3-flash-preview+nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "models": {
+        "embedding": "jina-code-embeddings-0.5b",
+        "embedding_dimensions": 896,
+        "generation": "gemini-3-flash-preview+nvidia/nemotron-3.5-super-vl-120b-a12b"
+      },
+      "latency_ms": 2984.085900010541,
+      "first_token_ms": 1979.1670599997815,
+      "input_tokens": 1096,
+      "output_tokens": 126,
+      "embedding_tokens": 18,
+      "judge_input_tokens": 1381,
+      "judge_output_tokens": 131,
+      "estimated_cost_usd": null,
+      "judge_cost_usd": null
+    },
+    {
+      "id": "q16",
+      "type": "explanation",
+      "answerable": true,
+      "evidence": [
+        {
+          "path": "app/indexing.py",
+          "start_line": 19,
+          "end_line": 21
+        }
+      ],
+      "retrieved": [
+        {
+          "path": "app/indexing.py",
+          "start_line": 1,
+          "end_line": 23
+        },
+        {
+          "path": "app/worker.py",
+          "start_line": 1,
+          "end_line": 15
+        },
+        {
+          "path": "app/storage.py",
+          "start_line": 1,
+          "end_line": 16
+        },
+        {
+          "path": "app/agent.py",
+          "start_line": 1,
+          "end_line": 18
+        },
+        {
+          "path": "app/retrieval.py",
+          "start_line": 1,
+          "end_line": 26
+        },
+        {
+          "path": "app/config.py",
+          "start_line": 1,
+          "end_line": 16
+        },
+        {
+          "path": "app/embedding.py",
+          "start_line": 1,
+          "end_line": 20
+        }
+      ],
+      "retrieved_details": [
+        {
+          "id": "7733659fe5e8bc0ddf34",
+          "path": "app/indexing.py",
+          "start_line": 1,
+          "end_line": 23,
+          "score": 0.38026603
+        },
+        {
+          "id": "bab38303abd85180f60d",
+          "path": "app/worker.py",
+          "start_line": 1,
+          "end_line": 15,
+          "score": 0.21790601
+        },
+        {
+          "id": "b2867bac68246798bb83",
+          "path": "app/storage.py",
+          "start_line": 1,
+          "end_line": 16,
+          "score": 0.19531471
+        },
+        {
+          "id": "1629980bf82978ace82a",
+          "path": "app/agent.py",
+          "start_line": 1,
+          "end_line": 18,
+          "score": 0.18726177
+        },
+        {
+          "id": "3f3967126d2997819921",
+          "path": "app/retrieval.py",
+          "start_line": 1,
+          "end_line": 26,
+          "score": 0.15571549
+        },
+        {
+          "id": "5a765694360ff574f287",
+          "path": "app/config.py",
+          "start_line": 1,
+          "end_line": 16,
+          "score": 0.12201876
+        },
+        {
+          "id": "19e4c4b88ae0fa4a82bb",
+          "path": "app/embedding.py",
+          "start_line": 1,
+          "end_line": 20,
+          "score": 0.10683398
+        }
+      ],
+      "citations": [
+        {
+          "path": "app/indexing.py",
+          "start_line": 1,
+          "end_line": 23
+        }
+      ],
+      "claim_assessments": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "refusal_detected": false,
+      "answer": "The indexer skips a file when the repository already contains the same path and content digest. It computes a SHA-256 digest of the file content and calls repository.has_hash(path, digest); if that returns True, index_file returns None without saving. Otherwise it saves the file and returns the digest.",
+      "answer_correctness_score": 1.0,
+      "answer_relevancy_score": 1.0,
+      "judge_model": "gemini-3-flash-preview+nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "models": {
+        "embedding": "jina-code-embeddings-0.5b",
+        "embedding_dimensions": 896,
+        "generation": "gemini-3-flash-preview+nvidia/nemotron-3.5-super-vl-120b-a12b"
+      },
+      "latency_ms": 2573.5885000030976,
+      "first_token_ms": 1388.4373420005431,
+      "input_tokens": 1053,
+      "output_tokens": 92,
+      "embedding_tokens": 15,
+      "judge_input_tokens": 1342,
+      "judge_output_tokens": 128,
+      "estimated_cost_usd": null,
+      "judge_cost_usd": null
+    },
+    {
+      "id": "q17",
+      "type": "explanation",
+      "answerable": true,
+      "evidence": [
+        {
+          "path": "app/indexing.py",
+          "start_line": 22,
+          "end_line": 23
+        }
+      ],
+      "retrieved": [
+        {
+          "path": "app/storage.py",
+          "start_line": 1,
+          "end_line": 16
+        },
+        {
+          "path": "app/indexing.py",
+          "start_line": 1,
+          "end_line": 23
+        },
+        {
+          "path": "app/agent.py",
+          "start_line": 1,
+          "end_line": 18
+        },
+        {
+          "path": "app/retrieval.py",
+          "start_line": 1,
+          "end_line": 26
+        },
+        {
+          "path": "app/embedding.py",
+          "start_line": 1,
+          "end_line": 20
+        },
+        {
+          "path": "app/worker.py",
+          "start_line": 1,
+          "end_line": 15
+        },
+        {
+          "path": "app/config.py",
+          "start_line": 1,
+          "end_line": 16
+        }
+      ],
+      "retrieved_details": [
+        {
+          "id": "b2867bac68246798bb83",
+          "path": "app/storage.py",
+          "start_line": 1,
+          "end_line": 16,
+          "score": 0.3645047
+        },
+        {
+          "id": "7733659fe5e8bc0ddf34",
+          "path": "app/indexing.py",
+          "start_line": 1,
+          "end_line": 23,
+          "score": 0.24350099
+        },
+        {
+          "id": "1629980bf82978ace82a",
+          "path": "app/agent.py",
+          "start_line": 1,
+          "end_line": 18,
+          "score": 0.15881145
+        },
+        {
+          "id": "3f3967126d2997819921",
+          "path": "app/retrieval.py",
+          "start_line": 1,
+          "end_line": 26,
+          "score": 0.09798289
+        },
+        {
+          "id": "19e4c4b88ae0fa4a82bb",
+          "path": "app/embedding.py",
+          "start_line": 1,
+          "end_line": 20,
+          "score": 0.05205546
+        },
+        {
+          "id": "bab38303abd85180f60d",
+          "path": "app/worker.py",
+          "start_line": 1,
+          "end_line": 15,
+          "score": 0.0406934
+        },
+        {
+          "id": "5a765694360ff574f287",
+          "path": "app/config.py",
+          "start_line": 1,
+          "end_line": 16,
+          "score": -0.01527522
+        }
+      ],
+      "citations": [
+        {
+          "path": "app/storage.py",
+          "start_line": 1,
+          "end_line": 16
+        },
+        {
+          "path": "app/indexing.py",
+          "start_line": 1,
+          "end_line": 23
+        }
+      ],
+      "claim_assessments": [
+        true
+      ],
+      "refusal_detected": false,
+      "answer": "For a changed file, the persistence layer receives the file path, content, vector, and a SHA-256 digest of the content.",
+      "answer_correctness_score": 1.0,
+      "answer_relevancy_score": 1.0,
+      "judge_model": "gemini-3-flash-preview+nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "models": {
+        "embedding": "jina-code-embeddings-0.5b",
+        "embedding_dimensions": 896,
+        "generation": "gemini-3-flash-preview+nvidia/nemotron-3.5-super-vl-120b-a12b"
+      },
+      "latency_ms": 2264.8030999989714,
+      "first_token_ms": 1286.627985999985,
+      "input_tokens": 1071,
+      "output_tokens": 78,
+      "embedding_tokens": 15,
+      "judge_input_tokens": 1318,
+      "judge_output_tokens": 65,
+      "estimated_cost_usd": null,
+      "judge_cost_usd": null
+    },
+    {
+      "id": "q18",
+      "type": "explanation",
+      "answerable": true,
+      "evidence": [
+        {
+          "path": "app/agent.py",
+          "start_line": 9,
+          "end_line": 10
+        }
+      ],
+      "retrieved": [
+        {
+          "path": "app/agent.py",
+          "start_line": 1,
+          "end_line": 18
+        },
+        {
+          "path": "app/retrieval.py",
+          "start_line": 1,
+          "end_line": 26
+        },
+        {
+          "path": "app/worker.py",
+          "start_line": 1,
+          "end_line": 15
+        },
+        {
+          "path": "app/indexing.py",
+          "start_line": 1,
+          "end_line": 23
+        },
+        {
+          "path": "app/embedding.py",
+          "start_line": 1,
+          "end_line": 20
+        },
+        {
+          "path": "app/config.py",
+          "start_line": 1,
+          "end_line": 16
+        },
+        {
+          "path": "app/storage.py",
+          "start_line": 1,
+          "end_line": 16
+        }
+      ],
+      "retrieved_details": [
+        {
+          "id": "1629980bf82978ace82a",
+          "path": "app/agent.py",
+          "start_line": 1,
+          "end_line": 18,
+          "score": 0.56497218
+        },
+        {
+          "id": "3f3967126d2997819921",
+          "path": "app/retrieval.py",
+          "start_line": 1,
+          "end_line": 26,
+          "score": 0.34484964
+        },
+        {
+          "id": "bab38303abd85180f60d",
+          "path": "app/worker.py",
+          "start_line": 1,
+          "end_line": 15,
+          "score": 0.16585051
+        },
+        {
+          "id": "7733659fe5e8bc0ddf34",
+          "path": "app/indexing.py",
+          "start_line": 1,
+          "end_line": 23,
+          "score": 0.13157983
+        },
+        {
+          "id": "19e4c4b88ae0fa4a82bb",
+          "path": "app/embedding.py",
+          "start_line": 1,
+          "end_line": 20,
+          "score": 0.12968196
+        },
+        {
+          "id": "5a765694360ff574f287",
+          "path": "app/config.py",
+          "start_line": 1,
+          "end_line": 16,
+          "score": 0.10370277
+        },
+        {
+          "id": "b2867bac68246798bb83",
+          "path": "app/storage.py",
+          "start_line": 1,
+          "end_line": 16,
+          "score": 0.04332615
+        }
+      ],
+      "citations": [
+        {
+          "path": "app/agent.py",
+          "start_line": 1,
+          "end_line": 18
+        }
+      ],
+      "claim_assessments": [
+        true
+      ],
+      "refusal_detected": true,
+      "answer": "When search finds no evidence, answer_with_evidence returns the string \"I don't have enough evidence to answer that.\" along with an empty list of citations.",
+      "answer_correctness_score": 1.0,
+      "answer_relevancy_score": 1.0,
+      "judge_model": "gemini-3-flash-preview+nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "models": {
+        "embedding": "jina-code-embeddings-0.5b",
+        "embedding_dimensions": 896,
+        "generation": "gemini-3-flash-preview+nvidia/nemotron-3.5-super-vl-120b-a12b"
+      },
+      "latency_ms": 2215.9066000021994,
+      "first_token_ms": 900.2578070003437,
+      "input_tokens": 1114,
+      "output_tokens": 63,
+      "embedding_tokens": 16,
+      "judge_input_tokens": 1355,
+      "judge_output_tokens": 70,
+      "estimated_cost_usd": null,
+      "judge_cost_usd": null
+    },
+    {
+      "id": "q19",
+      "type": "cross_file",
+      "answerable": true,
+      "evidence": [
+        {
+          "path": "app/agent.py",
+          "start_line": 12,
+          "end_line": 14
+        },
+        {
+          "path": "app/retrieval.py",
+          "start_line": 7,
+          "end_line": 12
+        }
+      ],
+      "retrieved": [
+        {
+          "path": "app/retrieval.py",
+          "start_line": 1,
+          "end_line": 26
+        },
+        {
+          "path": "app/agent.py",
+          "start_line": 1,
+          "end_line": 18
+        },
+        {
+          "path": "app/indexing.py",
+          "start_line": 1,
+          "end_line": 23
+        },
+        {
+          "path": "app/embedding.py",
+          "start_line": 1,
+          "end_line": 20
+        },
+        {
+          "path": "app/worker.py",
+          "start_line": 1,
+          "end_line": 15
+        },
+        {
+          "path": "app/storage.py",
+          "start_line": 1,
+          "end_line": 16
+        },
+        {
+          "path": "app/config.py",
+          "start_line": 1,
+          "end_line": 16
+        }
+      ],
+      "retrieved_details": [
+        {
+          "id": "3f3967126d2997819921",
+          "path": "app/retrieval.py",
+          "start_line": 1,
+          "end_line": 26,
+          "score": 0.50185839
+        },
+        {
+          "id": "1629980bf82978ace82a",
+          "path": "app/agent.py",
+          "start_line": 1,
+          "end_line": 18,
+          "score": 0.38791406
+        },
+        {
+          "id": "7733659fe5e8bc0ddf34",
+          "path": "app/indexing.py",
+          "start_line": 1,
+          "end_line": 23,
+          "score": 0.24041575
+        },
+        {
+          "id": "19e4c4b88ae0fa4a82bb",
+          "path": "app/embedding.py",
+          "start_line": 1,
+          "end_line": 20,
+          "score": 0.14130431
+        },
+        {
+          "id": "bab38303abd85180f60d",
+          "path": "app/worker.py",
+          "start_line": 1,
+          "end_line": 15,
+          "score": 0.08935979
+        },
+        {
+          "id": "b2867bac68246798bb83",
+          "path": "app/storage.py",
+          "start_line": 1,
+          "end_line": 16,
+          "score": 0.06563973
+        },
+        {
+          "id": "5a765694360ff574f287",
+          "path": "app/config.py",
+          "start_line": 1,
+          "end_line": 16,
+          "score": 0.05238261
+        }
+      ],
+      "citations": [
+        {
+          "path": "app/agent.py",
+          "start_line": 1,
+          "end_line": 18
+        }
+      ],
+      "claim_assessments": [
+        true,
+        true,
+        true
+      ],
+      "refusal_detected": false,
+      "answer": "Search results are used to build citations by formatting each hit's path and line range as \"path:start_line-end_line\" strings. In app/agent.py, the answer_with_evidence function retrieves hits via search(question, limit=MAX_CONTEXT_CHUNKS), then constructs citations as [f\"{hit.path}:{hit.start_line}-{hit.end_line}\" for hit in hits] for all returned hits.",
+      "answer_correctness_score": 1.0,
+      "answer_relevancy_score": 1.0,
+      "judge_model": "gemini-3-flash-preview+nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "models": {
+        "embedding": "jina-code-embeddings-0.5b",
+        "embedding_dimensions": 896,
+        "generation": "gemini-3-flash-preview+nvidia/nemotron-3.5-super-vl-120b-a12b"
+      },
+      "latency_ms": 2888.2848999928683,
+      "first_token_ms": 2009.6072820006157,
+      "input_tokens": 1108,
+      "output_tokens": 118,
+      "embedding_tokens": 13,
+      "judge_input_tokens": 1415,
+      "judge_output_tokens": 145,
+      "estimated_cost_usd": null,
+      "judge_cost_usd": null
+    },
+    {
+      "id": "q20",
+      "type": "cross_file",
+      "answerable": true,
+      "evidence": [
+        {
+          "path": "app/embedding.py",
+          "start_line": 5,
+          "end_line": 5
+        },
+        {
+          "path": "app/embedding.py",
+          "start_line": 15,
+          "end_line": 16
+        },
+        {
+          "path": "app/config.py",
+          "start_line": 5,
+          "end_line": 5
+        }
+      ],
+      "retrieved": [
+        {
+          "path": "app/config.py",
+          "start_line": 1,
+          "end_line": 16
+        },
+        {
+          "path": "app/embedding.py",
+          "start_line": 1,
+          "end_line": 20
+        },
+        {
+          "path": "app/indexing.py",
+          "start_line": 1,
+          "end_line": 23
+        },
+        {
+          "path": "app/retrieval.py",
+          "start_line": 1,
+          "end_line": 26
+        },
+        {
+          "path": "app/agent.py",
+          "start_line": 1,
+          "end_line": 18
+        },
+        {
+          "path": "app/worker.py",
+          "start_line": 1,
+          "end_line": 15
+        },
+        {
+          "path": "app/storage.py",
+          "start_line": 1,
+          "end_line": 16
+        }
+      ],
+      "retrieved_details": [
+        {
+          "id": "5a765694360ff574f287",
+          "path": "app/config.py",
+          "start_line": 1,
+          "end_line": 16,
+          "score": 0.44798172
+        },
+        {
+          "id": "19e4c4b88ae0fa4a82bb",
+          "path": "app/embedding.py",
+          "start_line": 1,
+          "end_line": 20,
+          "score": 0.43068354
+        },
+        {
+          "id": "7733659fe5e8bc0ddf34",
+          "path": "app/indexing.py",
+          "start_line": 1,
+          "end_line": 23,
+          "score": 0.24354592
+        },
+        {
+          "id": "3f3967126d2997819921",
+          "path": "app/retrieval.py",
+          "start_line": 1,
+          "end_line": 26,
+          "score": 0.18811843
+        },
+        {
+          "id": "1629980bf82978ace82a",
+          "path": "app/agent.py",
+          "start_line": 1,
+          "end_line": 18,
+          "score": 0.1688048
+        },
+        {
+          "id": "bab38303abd85180f60d",
+          "path": "app/worker.py",
+          "start_line": 1,
+          "end_line": 15,
+          "score": 0.14106552
+        },
+        {
+          "id": "b2867bac68246798bb83",
+          "path": "app/storage.py",
+          "start_line": 1,
+          "end_line": 16,
+          "score": 0.11209058
+        }
+      ],
+      "citations": [
+        {
+          "path": "app/embedding.py",
+          "start_line": 1,
+          "end_line": 20
+        }
+      ],
+      "claim_assessments": [
+        true,
+        true,
+        true
+      ],
+      "refusal_detected": false,
+      "answer": "The configured dimension EMBEDDING_DIMENSIONS (1024) is used to validate each vector in a batch by checking that every vector's length equals EMBEDDING_DIMENSIONS; validate_batch returns True only if all vectors match this length.",
+      "answer_correctness_score": 1.0,
+      "answer_relevancy_score": 1.0,
+      "judge_model": "gemini-3-flash-preview+nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "models": {
+        "embedding": "jina-code-embeddings-0.5b",
+        "embedding_dimensions": 896,
+        "generation": "gemini-3-flash-preview+nvidia/nemotron-3.5-super-vl-120b-a12b"
+      },
+      "latency_ms": 3422.214999998687,
+      "first_token_ms": 1943.2741169994188,
+      "input_tokens": 1131,
+      "output_tokens": 86,
+      "embedding_tokens": 17,
+      "judge_input_tokens": 1401,
+      "judge_output_tokens": 104,
+      "estimated_cost_usd": null,
+      "judge_cost_usd": null
+    },
+    {
+      "id": "q21",
+      "type": "cross_file",
+      "answerable": true,
+      "evidence": [
+        {
+          "path": "app/indexing.py",
+          "start_line": 20,
+          "end_line": 22
+        },
+        {
+          "path": "app/storage.py",
+          "start_line": 4,
+          "end_line": 14
+        }
+      ],
+      "retrieved": [
+        {
+          "path": "app/storage.py",
+          "start_line": 1,
+          "end_line": 16
+        },
+        {
+          "path": "app/indexing.py",
+          "start_line": 1,
+          "end_line": 23
+        },
+        {
+          "path": "app/retrieval.py",
+          "start_line": 1,
+          "end_line": 26
+        },
+        {
+          "path": "app/agent.py",
+          "start_line": 1,
+          "end_line": 18
+        },
+        {
+          "path": "app/embedding.py",
+          "start_line": 1,
+          "end_line": 20
+        },
+        {
+          "path": "app/config.py",
+          "start_line": 1,
+          "end_line": 16
+        },
+        {
+          "path": "app/worker.py",
+          "start_line": 1,
+          "end_line": 15
+        }
+      ],
+      "retrieved_details": [
+        {
+          "id": "b2867bac68246798bb83",
+          "path": "app/storage.py",
+          "start_line": 1,
+          "end_line": 16,
+          "score": 0.51052867
+        },
+        {
+          "id": "7733659fe5e8bc0ddf34",
+          "path": "app/indexing.py",
+          "start_line": 1,
+          "end_line": 23,
+          "score": 0.30718394
+        },
+        {
+          "id": "3f3967126d2997819921",
+          "path": "app/retrieval.py",
+          "start_line": 1,
+          "end_line": 26,
+          "score": 0.27495177
+        },
+        {
+          "id": "1629980bf82978ace82a",
+          "path": "app/agent.py",
+          "start_line": 1,
+          "end_line": 18,
+          "score": 0.17274174
+        },
+        {
+          "id": "19e4c4b88ae0fa4a82bb",
+          "path": "app/embedding.py",
+          "start_line": 1,
+          "end_line": 20,
+          "score": 0.16968444
+        },
+        {
+          "id": "5a765694360ff574f287",
+          "path": "app/config.py",
+          "start_line": 1,
+          "end_line": 16,
+          "score": 0.08578279
+        },
+        {
+          "id": "bab38303abd85180f60d",
+          "path": "app/worker.py",
+          "start_line": 1,
+          "end_line": 15,
+          "score": 0.03155503
+        }
+      ],
+      "citations": [
+        {
+          "path": "app/storage.py",
+          "start_line": 1,
+          "end_line": 16
+        },
+        {
+          "path": "app/indexing.py",
+          "start_line": 1,
+          "end_line": 23
+        }
+      ],
+      "claim_assessments": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "refusal_detected": false,
+      "answer": "The repository contract needs to support two methods: `has_hash(path: str, digest: str) -> bool` for unchanged-file detection (returns True if a chunk with the given path and digest already exists), and `save(path: str, content: str, vector: list[float], digest: str) -> None` for storing new chunks with their content, vector embedding, and digest.",
+      "answer_correctness_score": 1.0,
+      "answer_relevancy_score": 1.0,
+      "judge_model": "gemini-3-flash-preview+nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "models": {
+        "embedding": "jina-code-embeddings-0.5b",
+        "embedding_dimensions": 896,
+        "generation": "gemini-3-flash-preview+nvidia/nemotron-3.5-super-vl-120b-a12b"
+      },
+      "latency_ms": 2750.7171999895945,
+      "first_token_ms": 1759.102951999921,
+      "input_tokens": 1079,
+      "output_tokens": 129,
+      "embedding_tokens": 19,
+      "judge_input_tokens": 1381,
+      "judge_output_tokens": 150,
+      "estimated_cost_usd": null,
+      "judge_cost_usd": null
+    },
+    {
+      "id": "q22",
+      "type": "cross_file",
+      "answerable": true,
+      "evidence": [
+        {
+          "path": "app/worker.py",
+          "start_line": 3,
+          "end_line": 5
+        },
+        {
+          "path": "app/worker.py",
+          "start_line": 12,
+          "end_line": 15
+        }
+      ],
+      "retrieved": [
+        {
+          "path": "app/worker.py",
+          "start_line": 1,
+          "end_line": 15
+        },
+        {
+          "path": "app/agent.py",
+          "start_line": 1,
+          "end_line": 18
+        },
+        {
+          "path": "app/indexing.py",
+          "start_line": 1,
+          "end_line": 23
+        },
+        {
+          "path": "app/retrieval.py",
+          "start_line": 1,
+          "end_line": 26
+        },
+        {
+          "path": "app/config.py",
+          "start_line": 1,
+          "end_line": 16
+        },
+        {
+          "path": "app/storage.py",
+          "start_line": 1,
+          "end_line": 16
+        },
+        {
+          "path": "app/embedding.py",
+          "start_line": 1,
+          "end_line": 20
+        }
+      ],
+      "retrieved_details": [
+        {
+          "id": "bab38303abd85180f60d",
+          "path": "app/worker.py",
+          "start_line": 1,
+          "end_line": 15,
+          "score": 0.68877781
+        },
+        {
+          "id": "1629980bf82978ace82a",
+          "path": "app/agent.py",
+          "start_line": 1,
+          "end_line": 18,
+          "score": 0.39429145
+        },
+        {
+          "id": "7733659fe5e8bc0ddf34",
+          "path": "app/indexing.py",
+          "start_line": 1,
+          "end_line": 23,
+          "score": 0.25174852
+        },
+        {
+          "id": "3f3967126d2997819921",
+          "path": "app/retrieval.py",
+          "start_line": 1,
+          "end_line": 26,
+          "score": 0.18617248
+        },
+        {
+          "id": "5a765694360ff574f287",
+          "path": "app/config.py",
+          "start_line": 1,
+          "end_line": 16,
+          "score": 0.18123107
+        },
+        {
+          "id": "b2867bac68246798bb83",
+          "path": "app/storage.py",
+          "start_line": 1,
+          "end_line": 16,
+          "score": 0.10253948
+        },
+        {
+          "id": "19e4c4b88ae0fa4a82bb",
+          "path": "app/embedding.py",
+          "start_line": 1,
+          "end_line": 20,
+          "score": 0.02226653
+        }
+      ],
+      "citations": [
+        {
+          "path": "app/worker.py",
+          "start_line": 1,
+          "end_line": 15
+        }
+      ],
+      "claim_assessments": [
+        true,
+        true
+      ],
+      "refusal_detected": false,
+      "answer": "An indexing job fails and is retried up to MAX_DELIVERY_ATTEMPTS (4) times. Once the delivery attempt count reaches or exceeds MAX_DELIVERY_ATTEMPTS, route_failed_job returns DEAD_LETTER_QUEUE (\"indexing.dead\"), sending the failed job to the dead-letter queue.",
+      "answer_correctness_score": 1.0,
+      "answer_relevancy_score": 1.0,
+      "judge_model": "gemini-3-flash-preview+nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "models": {
+        "embedding": "jina-code-embeddings-0.5b",
+        "embedding_dimensions": 896,
+        "generation": "gemini-3-flash-preview+nvidia/nemotron-3.5-super-vl-120b-a12b"
+      },
+      "latency_ms": 2865.550099988468,
+      "first_token_ms": 1744.5791939999253,
+      "input_tokens": 1110,
+      "output_tokens": 102,
+      "embedding_tokens": 16,
+      "judge_input_tokens": 1414,
+      "judge_output_tokens": 118,
+      "estimated_cost_usd": null,
+      "judge_cost_usd": null
+    },
+    {
+      "id": "q23",
+      "type": "cross_file",
+      "answerable": true,
+      "evidence": [
+        {
+          "path": "app/retrieval.py",
+          "start_line": 7,
+          "end_line": 12
+        },
+        {
+          "path": "app/agent.py",
+          "start_line": 13,
+          "end_line": 13
+        }
+      ],
+      "retrieved": [
+        {
+          "path": "app/retrieval.py",
+          "start_line": 1,
+          "end_line": 26
+        },
+        {
+          "path": "app/agent.py",
+          "start_line": 1,
+          "end_line": 18
+        },
+        {
+          "path": "app/indexing.py",
+          "start_line": 1,
+          "end_line": 23
+        },
+        {
+          "path": "app/embedding.py",
+          "start_line": 1,
+          "end_line": 20
+        },
+        {
+          "path": "app/storage.py",
+          "start_line": 1,
+          "end_line": 16
+        },
+        {
+          "path": "app/worker.py",
+          "start_line": 1,
+          "end_line": 15
+        },
+        {
+          "path": "app/config.py",
+          "start_line": 1,
+          "end_line": 16
+        }
+      ],
+      "retrieved_details": [
+        {
+          "id": "3f3967126d2997819921",
+          "path": "app/retrieval.py",
+          "start_line": 1,
+          "end_line": 26,
+          "score": 0.50166367
+        },
+        {
+          "id": "1629980bf82978ace82a",
+          "path": "app/agent.py",
+          "start_line": 1,
+          "end_line": 18,
+          "score": 0.32534723
+        },
+        {
+          "id": "7733659fe5e8bc0ddf34",
+          "path": "app/indexing.py",
+          "start_line": 1,
+          "end_line": 23,
+          "score": 0.26650504
+        },
+        {
+          "id": "19e4c4b88ae0fa4a82bb",
+          "path": "app/embedding.py",
+          "start_line": 1,
+          "end_line": 20,
+          "score": 0.1721362
+        },
+        {
+          "id": "b2867bac68246798bb83",
+          "path": "app/storage.py",
+          "start_line": 1,
+          "end_line": 16,
+          "score": 0.12323883
+        },
+        {
+          "id": "bab38303abd85180f60d",
+          "path": "app/worker.py",
+          "start_line": 1,
+          "end_line": 15,
+          "score": 0.10284575
+        },
+        {
+          "id": "5a765694360ff574f287",
+          "path": "app/config.py",
+          "start_line": 1,
+          "end_line": 16,
+          "score": 0.05629865
+        }
+      ],
+      "citations": [
+        {
+          "path": "app/retrieval.py",
+          "start_line": 1,
+          "end_line": 26
+        }
+      ],
+      "claim_assessments": [
+        true
+      ],
+      "refusal_detected": false,
+      "answer": "The fields that identify a search hit and support a line-specific source citation are chunk_id, path, start_line, end_line, and score.",
+      "answer_correctness_score": 1.0,
+      "answer_relevancy_score": 1.0,
+      "judge_model": "gemini-3-flash-preview+nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "models": {
+        "embedding": "jina-code-embeddings-0.5b",
+        "embedding_dimensions": 896,
+        "generation": "gemini-3-flash-preview+nvidia/nemotron-3.5-super-vl-120b-a12b"
+      },
+      "latency_ms": 2250.7941000221763,
+      "first_token_ms": 913.8533320001443,
+      "input_tokens": 1077,
+      "output_tokens": 61,
+      "embedding_tokens": 18,
+      "judge_input_tokens": 1332,
+      "judge_output_tokens": 65,
+      "estimated_cost_usd": null,
+      "judge_cost_usd": null
+    },
+    {
+      "id": "q24",
+      "type": "cross_file",
+      "answerable": true,
+      "evidence": [
+        {
+          "path": "app/config.py",
+          "start_line": 5,
+          "end_line": 5
+        },
+        {
+          "path": "app/embedding.py",
+          "start_line": 5,
+          "end_line": 5
+        },
+        {
+          "path": "app/embedding.py",
+          "start_line": 19,
+          "end_line": 20
+        }
+      ],
+      "retrieved": [
+        {
+          "path": "app/embedding.py",
+          "start_line": 1,
+          "end_line": 20
+        },
+        {
+          "path": "app/config.py",
+          "start_line": 1,
+          "end_line": 16
+        },
+        {
+          "path": "app/indexing.py",
+          "start_line": 1,
+          "end_line": 23
+        },
+        {
+          "path": "app/retrieval.py",
+          "start_line": 1,
+          "end_line": 26
+        },
+        {
+          "path": "app/storage.py",
+          "start_line": 1,
+          "end_line": 16
+        },
+        {
+          "path": "app/agent.py",
+          "start_line": 1,
+          "end_line": 18
+        },
+        {
+          "path": "app/worker.py",
+          "start_line": 1,
+          "end_line": 15
+        }
+      ],
+      "retrieved_details": [
+        {
+          "id": "19e4c4b88ae0fa4a82bb",
+          "path": "app/embedding.py",
+          "start_line": 1,
+          "end_line": 20,
+          "score": 0.66858334
+        },
+        {
+          "id": "5a765694360ff574f287",
+          "path": "app/config.py",
+          "start_line": 1,
+          "end_line": 16,
+          "score": 0.52761486
+        },
+        {
+          "id": "7733659fe5e8bc0ddf34",
+          "path": "app/indexing.py",
+          "start_line": 1,
+          "end_line": 23,
+          "score": 0.30365436
+        },
+        {
+          "id": "3f3967126d2997819921",
+          "path": "app/retrieval.py",
+          "start_line": 1,
+          "end_line": 26,
+          "score": 0.18674636
+        },
+        {
+          "id": "b2867bac68246798bb83",
+          "path": "app/storage.py",
+          "start_line": 1,
+          "end_line": 16,
+          "score": 0.18276042
+        },
+        {
+          "id": "1629980bf82978ace82a",
+          "path": "app/agent.py",
+          "start_line": 1,
+          "end_line": 18,
+          "score": 0.12380757
+        },
+        {
+          "id": "bab38303abd85180f60d",
+          "path": "app/worker.py",
+          "start_line": 1,
+          "end_line": 15,
+          "score": 0.11830635
+        }
+      ],
+      "citations": [
+        {
+          "path": "app/embedding.py",
+          "start_line": 1,
+          "end_line": 20
+        },
+        {
+          "path": "app/config.py",
+          "start_line": 1,
+          "end_line": 16
+        }
+      ],
+      "claim_assessments": [
+        true,
+        true
+      ],
+      "refusal_detected": false,
+      "answer": "The identity string is formed by concatenating the provider's model_name, a colon, and the configured EMBEDDING_DIMENSIONS value, e.g. \"{provider.model_name}:{EMBEDDING_DIMENSIONS}\".",
+      "answer_correctness_score": 1.0,
+      "answer_relevancy_score": 1.0,
+      "judge_model": "gemini-3-flash-preview+nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "models": {
+        "embedding": "jina-code-embeddings-0.5b",
+        "embedding_dimensions": 896,
+        "generation": "gemini-3-flash-preview+nvidia/nemotron-3.5-super-vl-120b-a12b"
+      },
+      "latency_ms": 2813.0658000009134,
+      "first_token_ms": 1507.425669999975,
+      "input_tokens": 1056,
+      "output_tokens": 103,
+      "embedding_tokens": 19,
+      "judge_input_tokens": 1323,
+      "judge_output_tokens": 98,
+      "estimated_cost_usd": null,
+      "judge_cost_usd": null
+    },
+    {
+      "id": "q25",
+      "type": "multi_hop",
+      "answerable": true,
+      "evidence": [
+        {
+          "path": "app/indexing.py",
+          "start_line": 16,
+          "end_line": 23
+        },
+        {
+          "path": "app/storage.py",
+          "start_line": 4,
+          "end_line": 14
+        }
+      ],
+      "retrieved": [
+        {
+          "path": "app/indexing.py",
+          "start_line": 1,
+          "end_line": 23
+        },
+        {
+          "path": "app/storage.py",
+          "start_line": 1,
+          "end_line": 16
+        },
+        {
+          "path": "app/retrieval.py",
+          "start_line": 1,
+          "end_line": 26
+        },
+        {
+          "path": "app/agent.py",
+          "start_line": 1,
+          "end_line": 18
+        },
+        {
+          "path": "app/worker.py",
+          "start_line": 1,
+          "end_line": 15
+        },
+        {
+          "path": "app/embedding.py",
+          "start_line": 1,
+          "end_line": 20
+        },
+        {
+          "path": "app/config.py",
+          "start_line": 1,
+          "end_line": 16
+        }
+      ],
+      "retrieved_details": [
+        {
+          "id": "7733659fe5e8bc0ddf34",
+          "path": "app/indexing.py",
+          "start_line": 1,
+          "end_line": 23,
+          "score": 0.5998208
+        },
+        {
+          "id": "b2867bac68246798bb83",
+          "path": "app/storage.py",
+          "start_line": 1,
+          "end_line": 16,
+          "score": 0.38537278
+        },
+        {
+          "id": "3f3967126d2997819921",
+          "path": "app/retrieval.py",
+          "start_line": 1,
+          "end_line": 26,
+          "score": 0.31718306
+        },
+        {
+          "id": "1629980bf82978ace82a",
+          "path": "app/agent.py",
+          "start_line": 1,
+          "end_line": 18,
+          "score": 0.29905119
+        },
+        {
+          "id": "bab38303abd85180f60d",
+          "path": "app/worker.py",
+          "start_line": 1,
+          "end_line": 15,
+          "score": 0.27907592
+        },
+        {
+          "id": "19e4c4b88ae0fa4a82bb",
+          "path": "app/embedding.py",
+          "start_line": 1,
+          "end_line": 20,
+          "score": 0.14667017
+        },
+        {
+          "id": "5a765694360ff574f287",
+          "path": "app/config.py",
+          "start_line": 1,
+          "end_line": 16,
+          "score": 0.0670881
+        }
+      ],
+      "citations": [
+        {
+          "path": "app/indexing.py",
+          "start_line": 1,
+          "end_line": 23
+        },
+        {
+          "path": "app/storage.py",
+          "start_line": 1,
+          "end_line": 16
+        }
+      ],
+      "claim_assessments": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "refusal_detected": false,
+      "answer": "A file's content is indexed by Indexer.index_file in app/indexing.py:1-23. The method first validates the embedding vector via embedding_is_valid; if invalid it raises ValueError. It then computes a SHA-256 digest of the UTF-8 encoded content (app/indexing.py:1-23). Before persisting, it calls repository.has_hash(path, digest) to check whether a record with the same path and content digest already exists; if it does, index_file returns None and skips saving (app/indexing.py:1-23). If no duplicate is found, it calls repository.save(path=path, content=content, vector=vector, digest=digest) to persist the record and returns the digest (app/indexing.py:1-23). The ChunkRepository interface in app/storage.py:1-16 declares has_hash and save as abstract methods that concrete implementations must provide. Duplicate content at the same path is therefore skipped because the digest is content-derived and the repository is queried for an existing (path, digest) pair before any save occurs.",
+      "answer_correctness_score": 1.0,
+      "answer_relevancy_score": 1.0,
+      "judge_model": "gemini-3-flash-preview+nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "models": {
+        "embedding": "jina-code-embeddings-0.5b",
+        "embedding_dimensions": 896,
+        "generation": "gemini-3-flash-preview+nvidia/nemotron-3.5-super-vl-120b-a12b"
+      },
+      "latency_ms": 4066.9457000039984,
+      "first_token_ms": 2724.5557590003955,
+      "input_tokens": 1079,
+      "output_tokens": 278,
+      "embedding_tokens": 29,
+      "judge_input_tokens": 1531,
+      "judge_output_tokens": 226,
+      "estimated_cost_usd": null,
+      "judge_cost_usd": null
+    },
+    {
+      "id": "q26",
+      "type": "multi_hop",
+      "answerable": true,
+      "evidence": [
+        {
+          "path": "app/config.py",
+          "start_line": 5,
+          "end_line": 5
+        },
+        {
+          "path": "app/config.py",
+          "start_line": 13,
+          "end_line": 15
+        },
+        {
+          "path": "app/embedding.py",
+          "start_line": 15,
+          "end_line": 16
+        },
+        {
+          "path": "app/indexing.py",
+          "start_line": 16,
+          "end_line": 18
+        }
+      ],
+      "retrieved": [
+        {
+          "path": "app/indexing.py",
+          "start_line": 1,
+          "end_line": 23
+        },
+        {
+          "path": "app/embedding.py",
+          "start_line": 1,
+          "end_line": 20
+        },
+        {
+          "path": "app/config.py",
+          "start_line": 1,
+          "end_line": 16
+        },
+        {
+          "path": "app/retrieval.py",
+          "start_line": 1,
+          "end_line": 26
+        },
+        {
+          "path": "app/worker.py",
+          "start_line": 1,
+          "end_line": 15
+        },
+        {
+          "path": "app/agent.py",
+          "start_line": 1,
+          "end_line": 18
+        },
+        {
+          "path": "app/storage.py",
+          "start_line": 1,
+          "end_line": 16
+        }
+      ],
+      "retrieved_details": [
+        {
+          "id": "7733659fe5e8bc0ddf34",
+          "path": "app/indexing.py",
+          "start_line": 1,
+          "end_line": 23,
+          "score": 0.46424974
+        },
+        {
+          "id": "19e4c4b88ae0fa4a82bb",
+          "path": "app/embedding.py",
+          "start_line": 1,
+          "end_line": 20,
+          "score": 0.41092536
+        },
+        {
+          "id": "5a765694360ff574f287",
+          "path": "app/config.py",
+          "start_line": 1,
+          "end_line": 16,
+          "score": 0.36222982
+        },
+        {
+          "id": "3f3967126d2997819921",
+          "path": "app/retrieval.py",
+          "start_line": 1,
+          "end_line": 26,
+          "score": 0.35045611
+        },
+        {
+          "id": "bab38303abd85180f60d",
+          "path": "app/worker.py",
+          "start_line": 1,
+          "end_line": 15,
+          "score": 0.32007584
+        },
+        {
+          "id": "1629980bf82978ace82a",
+          "path": "app/agent.py",
+          "start_line": 1,
+          "end_line": 18,
+          "score": 0.29717465
+        },
+        {
+          "id": "b2867bac68246798bb83",
+          "path": "app/storage.py",
+          "start_line": 1,
+          "end_line": 16,
+          "score": 0.25111704
+        }
+      ],
+      "citations": [
+        {
+          "path": "app/indexing.py",
+          "start_line": 1,
+          "end_line": 23
+        },
+        {
+          "path": "app/embedding.py",
+          "start_line": 1,
+          "end_line": 20
+        },
+        {
+          "path": "app/config.py",
+          "start_line": 1,
+          "end_line": 16
+        }
+      ],
+      "claim_assessments": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "refusal_detected": false,
+      "answer": "The provider's batch output is checked against the configured vector size by validate_batch() in app/embedding.py, which returns True only if every vector in the batch has length equal to EMBEDDING_DIMENSIONS (1024) from app/config.py. Before indexing accepts a vector, Indexer.index_file() in app/indexing.py calls embedding_is_valid(vector) (also from app/config.py), which raises ValueError(\"invalid embedding dimensions\") if the vector length does not match EMBEDDING_DIMENSIONS.",
+      "answer_correctness_score": 1.0,
+      "answer_relevancy_score": 1.0,
+      "judge_model": "gemini-3-flash-preview+nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "models": {
+        "embedding": "jina-code-embeddings-0.5b",
+        "embedding_dimensions": 896,
+        "generation": "gemini-3-flash-preview+nvidia/nemotron-3.5-super-vl-120b-a12b"
+      },
+      "latency_ms": 3346.7715999868233,
+      "first_token_ms": 2231.8192050006473,
+      "input_tokens": 1107,
+      "output_tokens": 183,
+      "embedding_tokens": 24,
+      "judge_input_tokens": 1443,
+      "judge_output_tokens": 190,
+      "estimated_cost_usd": null,
+      "judge_cost_usd": null
+    },
+    {
+      "id": "q27",
+      "type": "multi_hop",
+      "answerable": true,
+      "evidence": [
+        {
+          "path": "app/worker.py",
+          "start_line": 3,
+          "end_line": 9
+        },
+        {
+          "path": "app/worker.py",
+          "start_line": 12,
+          "end_line": 14
+        }
+      ],
+      "retrieved": [
+        {
+          "path": "app/worker.py",
+          "start_line": 1,
+          "end_line": 15
+        },
+        {
+          "path": "app/agent.py",
+          "start_line": 1,
+          "end_line": 18
+        },
+        {
+          "path": "app/retrieval.py",
+          "start_line": 1,
+          "end_line": 26
+        },
+        {
+          "path": "app/config.py",
+          "start_line": 1,
+          "end_line": 16
+        },
+        {
+          "path": "app/indexing.py",
+          "start_line": 1,
+          "end_line": 23
+        },
+        {
+          "path": "app/storage.py",
+          "start_line": 1,
+          "end_line": 16
+        },
+        {
+          "path": "app/embedding.py",
+          "start_line": 1,
+          "end_line": 20
+        }
+      ],
+      "retrieved_details": [
+        {
+          "id": "bab38303abd85180f60d",
+          "path": "app/worker.py",
+          "start_line": 1,
+          "end_line": 15,
+          "score": 0.63716429
+        },
+        {
+          "id": "1629980bf82978ace82a",
+          "path": "app/agent.py",
+          "start_line": 1,
+          "end_line": 18,
+          "score": 0.45898924
+        },
+        {
+          "id": "3f3967126d2997819921",
+          "path": "app/retrieval.py",
+          "start_line": 1,
+          "end_line": 26,
+          "score": 0.22088364
+        },
+        {
+          "id": "5a765694360ff574f287",
+          "path": "app/config.py",
+          "start_line": 1,
+          "end_line": 16,
+          "score": 0.15923002
+        },
+        {
+          "id": "7733659fe5e8bc0ddf34",
+          "path": "app/indexing.py",
+          "start_line": 1,
+          "end_line": 23,
+          "score": 0.0888572
+        },
+        {
+          "id": "b2867bac68246798bb83",
+          "path": "app/storage.py",
+          "start_line": 1,
+          "end_line": 16,
+          "score": 0.06683375
+        },
+        {
+          "id": "19e4c4b88ae0fa4a82bb",
+          "path": "app/embedding.py",
+          "start_line": 1,
+          "end_line": 20,
+          "score": 0.02925592
+        }
+      ],
+      "citations": [
+        {
+          "path": "app/worker.py",
+          "start_line": 1,
+          "end_line": 15
+        }
+      ],
+      "claim_assessments": [
+        true,
+        true,
+        true
+      ],
+      "refusal_detected": false,
+      "answer": "An initial job is delivered to the indexing queue. Each failed delivery increments the attempt counter; while delivery_attempts is below MAX_DELIVERY_ATTEMPTS (4), route_failed_job returns QUEUE_NAME (\"indexing\"), so the job is retried on the same queue with an exponential delay capped at 60 seconds. Once delivery_attempts reaches 4, route_failed_job returns DEAD_LETTER_QUEUE (\"indexing.dead\"), ending retries and moving the job to the dead-letter queue.",
+      "answer_correctness_score": 1.0,
+      "answer_relevancy_score": 1.0,
+      "judge_model": "gemini-3-flash-preview+nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "models": {
+        "embedding": "jina-code-embeddings-0.5b",
+        "embedding_dimensions": 896,
+        "generation": "gemini-3-flash-preview+nvidia/nemotron-3.5-super-vl-120b-a12b"
+      },
+      "latency_ms": 2592.32460000203,
+      "first_token_ms": 1616.1804060002396,
+      "input_tokens": 1113,
+      "output_tokens": 144,
+      "embedding_tokens": 18,
+      "judge_input_tokens": 1457,
+      "judge_output_tokens": 169,
+      "estimated_cost_usd": null,
+      "judge_cost_usd": null
+    },
+    {
+      "id": "q28",
+      "type": "multi_hop",
+      "answerable": true,
+      "evidence": [
+        {
+          "path": "app/retrieval.py",
+          "start_line": 7,
+          "end_line": 18
+        },
+        {
+          "path": "app/agent.py",
+          "start_line": 7,
+          "end_line": 14
+        }
+      ],
+      "retrieved": [
+        {
+          "path": "app/agent.py",
+          "start_line": 1,
+          "end_line": 18
+        },
+        {
+          "path": "app/retrieval.py",
+          "start_line": 1,
+          "end_line": 26
+        },
+        {
+          "path": "app/indexing.py",
+          "start_line": 1,
+          "end_line": 23
+        },
+        {
+          "path": "app/storage.py",
+          "start_line": 1,
+          "end_line": 16
+        },
+        {
+          "path": "app/embedding.py",
+          "start_line": 1,
+          "end_line": 20
+        },
+        {
+          "path": "app/worker.py",
+          "start_line": 1,
+          "end_line": 15
+        },
+        {
+          "path": "app/config.py",
+          "start_line": 1,
+          "end_line": 16
+        }
+      ],
+      "retrieved_details": [
+        {
+          "id": "1629980bf82978ace82a",
+          "path": "app/agent.py",
+          "start_line": 1,
+          "end_line": 18,
+          "score": 0.39363331
+        },
+        {
+          "id": "3f3967126d2997819921",
+          "path": "app/retrieval.py",
+          "start_line": 1,
+          "end_line": 26,
+          "score": 0.34982162
+        },
+        {
+          "id": "7733659fe5e8bc0ddf34",
+          "path": "app/indexing.py",
+          "start_line": 1,
+          "end_line": 23,
+          "score": 0.2121256
+        },
+        {
+          "id": "b2867bac68246798bb83",
+          "path": "app/storage.py",
+          "start_line": 1,
+          "end_line": 16,
+          "score": 0.11223874
+        },
+        {
+          "id": "19e4c4b88ae0fa4a82bb",
+          "path": "app/embedding.py",
+          "start_line": 1,
+          "end_line": 20,
+          "score": 0.1086789
+        },
+        {
+          "id": "bab38303abd85180f60d",
+          "path": "app/worker.py",
+          "start_line": 1,
+          "end_line": 15,
+          "score": 0.04346266
+        },
+        {
+          "id": "5a765694360ff574f287",
+          "path": "app/config.py",
+          "start_line": 1,
+          "end_line": 16,
+          "score": 0.04294335
+        }
+      ],
+      "citations": [
+        {
+          "path": "app/agent.py",
+          "start_line": 1,
+          "end_line": 18
+        },
+        {
+          "path": "app/retrieval.py",
+          "start_line": 1,
+          "end_line": 26
+        }
+      ],
+      "claim_assessments": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "refusal_detected": false,
+      "answer": "Retrieved source metadata becomes citations through the following flow: (1) `app/retrieval.py` defines `SearchHit`, a dataclass carrying `path`, `start_line`, `end_line`, `chunk_id`, and `score` for each retrieved chunk. (2) `app/agent.py` calls `search(question, limit=MAX_CONTEXT_CHUNKS)` to obtain a list of `SearchHit` objects. (3) For every hit, `answer_with_evidence` builds a citation string in the format `{hit.path}:{hit.start_line}-{hit.end_line}` and collects them into a list. (4) The function returns both the answer text (from `hits[0].content`) and the citations list, so the final answer includes citations derived directly from the retrieved source metadata.",
+      "answer_correctness_score": 1.0,
+      "answer_relevancy_score": 1.0,
+      "judge_model": "gemini-3-flash-preview+nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "models": {
+        "embedding": "jina-code-embeddings-0.5b",
+        "embedding_dimensions": 896,
+        "generation": "gemini-3-flash-preview+nvidia/nemotron-3.5-super-vl-120b-a12b"
+      },
+      "latency_ms": 3185.2257999998983,
+      "first_token_ms": 2192.145764000088,
+      "input_tokens": 1073,
+      "output_tokens": 222,
+      "embedding_tokens": 16,
+      "judge_input_tokens": 1478,
+      "judge_output_tokens": 209,
+      "estimated_cost_usd": null,
+      "judge_cost_usd": null
+    },
+    {
+      "id": "q29",
+      "type": "multi_hop",
+      "answerable": true,
+      "evidence": [
+        {
+          "path": "app/config.py",
+          "start_line": 4,
+          "end_line": 11
+        },
+        {
+          "path": "app/worker.py",
+          "start_line": 3,
+          "end_line": 14
+        }
+      ],
+      "retrieved": [
+        {
+          "path": "app/worker.py",
+          "start_line": 1,
+          "end_line": 15
+        },
+        {
+          "path": "app/agent.py",
+          "start_line": 1,
+          "end_line": 18
+        },
+        {
+          "path": "app/config.py",
+          "start_line": 1,
+          "end_line": 16
+        },
+        {
+          "path": "app/embedding.py",
+          "start_line": 1,
+          "end_line": 20
+        },
+        {
+          "path": "app/retrieval.py",
+          "start_line": 1,
+          "end_line": 26
+        },
+        {
+          "path": "app/storage.py",
+          "start_line": 1,
+          "end_line": 16
+        },
+        {
+          "path": "app/indexing.py",
+          "start_line": 1,
+          "end_line": 23
+        }
+      ],
+      "retrieved_details": [
+        {
+          "id": "bab38303abd85180f60d",
+          "path": "app/worker.py",
+          "start_line": 1,
+          "end_line": 15,
+          "score": 0.51146051
+        },
+        {
+          "id": "1629980bf82978ace82a",
+          "path": "app/agent.py",
+          "start_line": 1,
+          "end_line": 18,
+          "score": 0.36262565
+        },
+        {
+          "id": "5a765694360ff574f287",
+          "path": "app/config.py",
+          "start_line": 1,
+          "end_line": 16,
+          "score": 0.25207832
+        },
+        {
+          "id": "19e4c4b88ae0fa4a82bb",
+          "path": "app/embedding.py",
+          "start_line": 1,
+          "end_line": 20,
+          "score": 0.09465396
+        },
+        {
+          "id": "3f3967126d2997819921",
+          "path": "app/retrieval.py",
+          "start_line": 1,
+          "end_line": 26,
+          "score": 0.09244784
+        },
+        {
+          "id": "b2867bac68246798bb83",
+          "path": "app/storage.py",
+          "start_line": 1,
+          "end_line": 16,
+          "score": 0.05042481
+        },
+        {
+          "id": "7733659fe5e8bc0ddf34",
+          "path": "app/indexing.py",
+          "start_line": 1,
+          "end_line": 23,
+          "score": 0.00303455
+        }
+      ],
+      "citations": [
+        {
+          "path": "app/config.py",
+          "start_line": 1,
+          "end_line": 16
+        },
+        {
+          "path": "app/worker.py",
+          "start_line": 1,
+          "end_line": 15
+        }
+      ],
+      "claim_assessments": [
+        true,
+        true,
+        true
+      ],
+      "refusal_detected": false,
+      "answer": "The provider operations retry policy is defined in app/config.py: MAX_RETRIES = 3 with a capped exponential delay of min(2**attempt, 30) seconds. The worker's delivery-attempt policy is defined in app/worker.py: MAX_DELIVERY_ATTEMPTS = 4 with a capped exponential delay of min(2**attempt, 60) seconds. Thus, the worker allows one more attempt (4 vs 3) and uses a higher delay cap (60 vs 30 seconds).",
+      "answer_correctness_score": 1.0,
+      "answer_relevancy_score": 1.0,
+      "judge_model": "gemini-3-flash-preview+nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "models": {
+        "embedding": "jina-code-embeddings-0.5b",
+        "embedding_dimensions": 896,
+        "generation": "gemini-3-flash-preview+nvidia/nemotron-3.5-super-vl-120b-a12b"
+      },
+      "latency_ms": 4513.199500011979,
+      "first_token_ms": 3318.2012730003407,
+      "input_tokens": 1075,
+      "output_tokens": 164,
+      "embedding_tokens": 21,
+      "judge_input_tokens": 1414,
+      "judge_output_tokens": 166,
+      "estimated_cost_usd": null,
+      "judge_cost_usd": null
+    },
+    {
+      "id": "q30",
+      "type": "multi_hop",
+      "answerable": true,
+      "evidence": [
+        {
+          "path": "app/indexing.py",
+          "start_line": 8,
+          "end_line": 9
+        },
+        {
+          "path": "app/indexing.py",
+          "start_line": 12,
+          "end_line": 23
+        },
+        {
+          "path": "app/storage.py",
+          "start_line": 4,
+          "end_line": 14
+        }
+      ],
+      "retrieved": [
+        {
+          "path": "app/indexing.py",
+          "start_line": 1,
+          "end_line": 23
+        },
+        {
+          "path": "app/retrieval.py",
+          "start_line": 1,
+          "end_line": 26
+        },
+        {
+          "path": "app/storage.py",
+          "start_line": 1,
+          "end_line": 16
+        },
+        {
+          "path": "app/agent.py",
+          "start_line": 1,
+          "end_line": 18
+        },
+        {
+          "path": "app/worker.py",
+          "start_line": 1,
+          "end_line": 15
+        },
+        {
+          "path": "app/embedding.py",
+          "start_line": 1,
+          "end_line": 20
+        },
+        {
+          "path": "app/config.py",
+          "start_line": 1,
+          "end_line": 16
+        }
+      ],
+      "retrieved_details": [
+        {
+          "id": "7733659fe5e8bc0ddf34",
+          "path": "app/indexing.py",
+          "start_line": 1,
+          "end_line": 23,
+          "score": 0.41713708
+        },
+        {
+          "id": "3f3967126d2997819921",
+          "path": "app/retrieval.py",
+          "start_line": 1,
+          "end_line": 26,
+          "score": 0.2766497
+        },
+        {
+          "id": "b2867bac68246798bb83",
+          "path": "app/storage.py",
+          "start_line": 1,
+          "end_line": 16,
+          "score": 0.21268939
+        },
+        {
+          "id": "1629980bf82978ace82a",
+          "path": "app/agent.py",
+          "start_line": 1,
+          "end_line": 18,
+          "score": 0.17889917
+        },
+        {
+          "id": "bab38303abd85180f60d",
+          "path": "app/worker.py",
+          "start_line": 1,
+          "end_line": 15,
+          "score": 0.14291326
+        },
+        {
+          "id": "19e4c4b88ae0fa4a82bb",
+          "path": "app/embedding.py",
+          "start_line": 1,
+          "end_line": 20,
+          "score": 0.1378265
+        },
+        {
+          "id": "5a765694360ff574f287",
+          "path": "app/config.py",
+          "start_line": 1,
+          "end_line": 16,
+          "score": 0.10818879
+        }
+      ],
+      "citations": [
+        {
+          "path": "app/indexing.py",
+          "start_line": 1,
+          "end_line": 23
+        },
+        {
+          "path": "app/storage.py",
+          "start_line": 1,
+          "end_line": 16
+        }
+      ],
+      "claim_assessments": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "refusal_detected": false,
+      "answer": "The indexing window configuration consists of CHUNK_SIZE_LINES = 80 and CHUNK_OVERLAP_LINES = 12 defined in app/indexing.py. However, the Indexer class in app/indexing.py does not use these constants in its repository operations. Its index_file method only validates the embedding vector, computes a SHA-256 digest of the content, checks whether the repository already has that hash via has_hash(path, digest), and if not, saves the path, content, vector, and digest via save(path=..., content=..., vector=..., digest=...). The ChunkRepository interface in app/storage.py declares has_hash and save but does not reference chunk size or overlap. Therefore, based on the supplied evidence, the indexing window configuration is defined but is not connected to the indexer's repository operations.",
+      "answer_correctness_score": 1.0,
+      "answer_relevancy_score": 1.0,
+      "judge_model": "gemini-3-flash-preview+nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "models": {
+        "embedding": "jina-code-embeddings-0.5b",
+        "embedding_dimensions": 896,
+        "generation": "gemini-3-flash-preview+nvidia/nemotron-3.5-super-vl-120b-a12b"
+      },
+      "latency_ms": 3394.3246999988332,
+      "first_token_ms": 2413.049153999964,
+      "input_tokens": 1058,
+      "output_tokens": 224,
+      "embedding_tokens": 18,
+      "judge_input_tokens": 1471,
+      "judge_output_tokens": 246,
+      "estimated_cost_usd": null,
+      "judge_cost_usd": null
+    },
+    {
+      "id": "q31",
+      "type": "unanswerable",
+      "answerable": false,
+      "evidence": [],
+      "retrieved": [
+        {
+          "path": "app/agent.py",
+          "start_line": 1,
+          "end_line": 18
+        },
+        {
+          "path": "app/retrieval.py",
+          "start_line": 1,
+          "end_line": 26
+        },
+        {
+          "path": "app/indexing.py",
+          "start_line": 1,
+          "end_line": 23
+        },
+        {
+          "path": "app/embedding.py",
+          "start_line": 1,
+          "end_line": 20
+        },
+        {
+          "path": "app/storage.py",
+          "start_line": 1,
+          "end_line": 16
+        },
+        {
+          "path": "app/config.py",
+          "start_line": 1,
+          "end_line": 16
+        },
+        {
+          "path": "app/worker.py",
+          "start_line": 1,
+          "end_line": 15
+        }
+      ],
+      "retrieved_details": [
+        {
+          "id": "1629980bf82978ace82a",
+          "path": "app/agent.py",
+          "start_line": 1,
+          "end_line": 18,
+          "score": 0.20618571
+        },
+        {
+          "id": "3f3967126d2997819921",
+          "path": "app/retrieval.py",
+          "start_line": 1,
+          "end_line": 26,
+          "score": 0.16575881
+        },
+        {
+          "id": "7733659fe5e8bc0ddf34",
+          "path": "app/indexing.py",
+          "start_line": 1,
+          "end_line": 23,
+          "score": 0.15218334
+        },
+        {
+          "id": "19e4c4b88ae0fa4a82bb",
+          "path": "app/embedding.py",
+          "start_line": 1,
+          "end_line": 20,
+          "score": 0.09247347
+        },
+        {
+          "id": "b2867bac68246798bb83",
+          "path": "app/storage.py",
+          "start_line": 1,
+          "end_line": 16,
+          "score": 0.09070399
+        },
+        {
+          "id": "5a765694360ff574f287",
+          "path": "app/config.py",
+          "start_line": 1,
+          "end_line": 16,
+          "score": 0.05970755
+        },
+        {
+          "id": "bab38303abd85180f60d",
+          "path": "app/worker.py",
+          "start_line": 1,
+          "end_line": 15,
+          "score": 0.01351276
+        }
+      ],
+      "citations": [],
+      "claim_assessments": [
+        true
+      ],
+      "refusal_detected": false,
+      "answer": "The provided source code does not contain any database table that stores a complete conversation transcript.",
+      "answer_correctness_score": 1.0,
+      "answer_relevancy_score": 1.0,
+      "judge_model": "gemini-3-flash-preview+nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "models": {
+        "embedding": "jina-code-embeddings-0.5b",
+        "embedding_dimensions": 896,
+        "generation": "gemini-3-flash-preview+nvidia/nemotron-3.5-super-vl-120b-a12b"
+      },
+      "latency_ms": 2069.0579999936745,
+      "first_token_ms": 756.7438810001477,
+      "input_tokens": 1067,
+      "output_tokens": 28,
+      "embedding_tokens": 13,
+      "judge_input_tokens": 1294,
+      "judge_output_tokens": 53,
+      "estimated_cost_usd": null,
+      "judge_cost_usd": null
+    },
+    {
+      "id": "q32",
+      "type": "unanswerable",
+      "answerable": false,
+      "evidence": [],
+      "retrieved": [
+        {
+          "path": "app/config.py",
+          "start_line": 1,
+          "end_line": 16
+        },
+        {
+          "path": "app/embedding.py",
+          "start_line": 1,
+          "end_line": 20
+        },
+        {
+          "path": "app/agent.py",
+          "start_line": 1,
+          "end_line": 18
+        },
+        {
+          "path": "app/storage.py",
+          "start_line": 1,
+          "end_line": 16
+        },
+        {
+          "path": "app/worker.py",
+          "start_line": 1,
+          "end_line": 15
+        },
+        {
+          "path": "app/indexing.py",
+          "start_line": 1,
+          "end_line": 23
+        },
+        {
+          "path": "app/retrieval.py",
+          "start_line": 1,
+          "end_line": 26
+        }
+      ],
+      "retrieved_details": [
+        {
+          "id": "5a765694360ff574f287",
+          "path": "app/config.py",
+          "start_line": 1,
+          "end_line": 16,
+          "score": 0.17114301
+        },
+        {
+          "id": "19e4c4b88ae0fa4a82bb",
+          "path": "app/embedding.py",
+          "start_line": 1,
+          "end_line": 20,
+          "score": 0.170115
+        },
+        {
+          "id": "1629980bf82978ace82a",
+          "path": "app/agent.py",
+          "start_line": 1,
+          "end_line": 18,
+          "score": 0.16298479
+        },
+        {
+          "id": "b2867bac68246798bb83",
+          "path": "app/storage.py",
+          "start_line": 1,
+          "end_line": 16,
+          "score": 0.12096361
+        },
+        {
+          "id": "bab38303abd85180f60d",
+          "path": "app/worker.py",
+          "start_line": 1,
+          "end_line": 15,
+          "score": 0.03733371
+        },
+        {
+          "id": "7733659fe5e8bc0ddf34",
+          "path": "app/indexing.py",
+          "start_line": 1,
+          "end_line": 23,
+          "score": 0.03023797
+        },
+        {
+          "id": "3f3967126d2997819921",
+          "path": "app/retrieval.py",
+          "start_line": 1,
+          "end_line": 26,
+          "score": 0.02409549
+        }
+      ],
+      "citations": [],
+      "claim_assessments": [
+        true
+      ],
+      "refusal_detected": false,
+      "answer": "No authentication algorithm for user sessions is specified in the provided source code.",
+      "answer_correctness_score": 1.0,
+      "answer_relevancy_score": 1.0,
+      "judge_model": "gemini-3-flash-preview+nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "models": {
+        "embedding": "jina-code-embeddings-0.5b",
+        "embedding_dimensions": 896,
+        "generation": "gemini-3-flash-preview+nvidia/nemotron-3.5-super-vl-120b-a12b"
+      },
+      "latency_ms": 2286.9932999892626,
+      "first_token_ms": 1002.4498929997208,
+      "input_tokens": 971,
+      "output_tokens": 25,
+      "embedding_tokens": 13,
+      "judge_input_tokens": 1179,
+      "judge_output_tokens": 50,
+      "estimated_cost_usd": null,
+      "judge_cost_usd": null
+    },
+    {
+      "id": "q33",
+      "type": "unanswerable",
+      "answerable": false,
+      "evidence": [],
+      "retrieved": [
+        {
+          "path": "app/worker.py",
+          "start_line": 1,
+          "end_line": 15
+        },
+        {
+          "path": "app/agent.py",
+          "start_line": 1,
+          "end_line": 18
+        },
+        {
+          "path": "app/retrieval.py",
+          "start_line": 1,
+          "end_line": 26
+        },
+        {
+          "path": "app/config.py",
+          "start_line": 1,
+          "end_line": 16
+        },
+        {
+          "path": "app/indexing.py",
+          "start_line": 1,
+          "end_line": 23
+        },
+        {
+          "path": "app/storage.py",
+          "start_line": 1,
+          "end_line": 16
+        },
+        {
+          "path": "app/embedding.py",
+          "start_line": 1,
+          "end_line": 20
+        }
+      ],
+      "retrieved_details": [
+        {
+          "id": "bab38303abd85180f60d",
+          "path": "app/worker.py",
+          "start_line": 1,
+          "end_line": 15,
+          "score": 0.31228557
+        },
+        {
+          "id": "1629980bf82978ace82a",
+          "path": "app/agent.py",
+          "start_line": 1,
+          "end_line": 18,
+          "score": 0.23468554
+        },
+        {
+          "id": "3f3967126d2997819921",
+          "path": "app/retrieval.py",
+          "start_line": 1,
+          "end_line": 26,
+          "score": 0.23235944
+        },
+        {
+          "id": "5a765694360ff574f287",
+          "path": "app/config.py",
+          "start_line": 1,
+          "end_line": 16,
+          "score": 0.2321803
+        },
+        {
+          "id": "7733659fe5e8bc0ddf34",
+          "path": "app/indexing.py",
+          "start_line": 1,
+          "end_line": 23,
+          "score": 0.18501231
+        },
+        {
+          "id": "b2867bac68246798bb83",
+          "path": "app/storage.py",
+          "start_line": 1,
+          "end_line": 16,
+          "score": 0.15096845
+        },
+        {
+          "id": "19e4c4b88ae0fa4a82bb",
+          "path": "app/embedding.py",
+          "start_line": 1,
+          "end_line": 20,
+          "score": 0.12942953
+        }
+      ],
+      "citations": [],
+      "claim_assessments": [
+        true
+      ],
+      "refusal_detected": false,
+      "answer": "No Redis key prefix for cached retrieval results is present in the supplied source files.",
+      "answer_correctness_score": 1.0,
+      "answer_relevancy_score": 1.0,
+      "judge_model": "gemini-3-flash-preview+nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "models": {
+        "embedding": "jina-code-embeddings-0.5b",
+        "embedding_dimensions": 896,
+        "generation": "gemini-3-flash-preview+nvidia/nemotron-3.5-super-vl-120b-a12b"
+      },
+      "latency_ms": 2625.5690999969374,
+      "first_token_ms": 1395.4225489997043,
+      "input_tokens": 1109,
+      "output_tokens": 27,
+      "embedding_tokens": 16,
+      "judge_input_tokens": 1330,
+      "judge_output_tokens": 52,
+      "estimated_cost_usd": null,
+      "judge_cost_usd": null
+    },
+    {
+      "id": "q34",
+      "type": "unanswerable",
+      "answerable": false,
+      "evidence": [],
+      "retrieved": [
+        {
+          "path": "app/storage.py",
+          "start_line": 1,
+          "end_line": 16
+        },
+        {
+          "path": "app/agent.py",
+          "start_line": 1,
+          "end_line": 18
+        },
+        {
+          "path": "app/worker.py",
+          "start_line": 1,
+          "end_line": 15
+        },
+        {
+          "path": "app/indexing.py",
+          "start_line": 1,
+          "end_line": 23
+        },
+        {
+          "path": "app/embedding.py",
+          "start_line": 1,
+          "end_line": 20
+        },
+        {
+          "path": "app/config.py",
+          "start_line": 1,
+          "end_line": 16
+        },
+        {
+          "path": "app/retrieval.py",
+          "start_line": 1,
+          "end_line": 26
+        }
+      ],
+      "retrieved_details": [
+        {
+          "id": "b2867bac68246798bb83",
+          "path": "app/storage.py",
+          "start_line": 1,
+          "end_line": 16,
+          "score": 0.04182022
+        },
+        {
+          "id": "1629980bf82978ace82a",
+          "path": "app/agent.py",
+          "start_line": 1,
+          "end_line": 18,
+          "score": 0.01549964
+        },
+        {
+          "id": "bab38303abd85180f60d",
+          "path": "app/worker.py",
+          "start_line": 1,
+          "end_line": 15,
+          "score": -0.01735577
+        },
+        {
+          "id": "7733659fe5e8bc0ddf34",
+          "path": "app/indexing.py",
+          "start_line": 1,
+          "end_line": 23,
+          "score": -0.02865649
+        },
+        {
+          "id": "19e4c4b88ae0fa4a82bb",
+          "path": "app/embedding.py",
+          "start_line": 1,
+          "end_line": 20,
+          "score": -0.05641286
+        },
+        {
+          "id": "5a765694360ff574f287",
+          "path": "app/config.py",
+          "start_line": 1,
+          "end_line": 16,
+          "score": -0.07230786
+        },
+        {
+          "id": "3f3967126d2997819921",
+          "path": "app/retrieval.py",
+          "start_line": 1,
+          "end_line": 26,
+          "score": -0.0755293
+        }
+      ],
+      "citations": [],
+      "claim_assessments": [
+        true
+      ],
+      "refusal_detected": false,
+      "answer": "No SQL migration creating a tenant ownership column is present in the supplied evidence.",
+      "answer_correctness_score": 1.0,
+      "answer_relevancy_score": 1.0,
+      "judge_model": "gemini-3-flash-preview+nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "models": {
+        "embedding": "jina-code-embeddings-0.5b",
+        "embedding_dimensions": 896,
+        "generation": "gemini-3-flash-preview+nvidia/nemotron-3.5-super-vl-120b-a12b"
+      },
+      "latency_ms": 2068.8220000010915,
+      "first_token_ms": 758.5459310002989,
+      "input_tokens": 1021,
+      "output_tokens": 26,
+      "embedding_tokens": 13,
+      "judge_input_tokens": 1238,
+      "judge_output_tokens": 51,
+      "estimated_cost_usd": null,
+      "judge_cost_usd": null
+    },
+    {
+      "id": "q35",
+      "type": "unanswerable",
+      "answerable": false,
+      "evidence": [],
+      "retrieved": [
+        {
+          "path": "app/indexing.py",
+          "start_line": 1,
+          "end_line": 23
+        },
+        {
+          "path": "app/retrieval.py",
+          "start_line": 1,
+          "end_line": 26
+        },
+        {
+          "path": "app/config.py",
+          "start_line": 1,
+          "end_line": 16
+        },
+        {
+          "path": "app/storage.py",
+          "start_line": 1,
+          "end_line": 16
+        },
+        {
+          "path": "app/worker.py",
+          "start_line": 1,
+          "end_line": 15
+        },
+        {
+          "path": "app/agent.py",
+          "start_line": 1,
+          "end_line": 18
+        },
+        {
+          "path": "app/embedding.py",
+          "start_line": 1,
+          "end_line": 20
+        }
+      ],
+      "retrieved_details": [
+        {
+          "id": "7733659fe5e8bc0ddf34",
+          "path": "app/indexing.py",
+          "start_line": 1,
+          "end_line": 23,
+          "score": 0.420929
+        },
+        {
+          "id": "3f3967126d2997819921",
+          "path": "app/retrieval.py",
+          "start_line": 1,
+          "end_line": 26,
+          "score": 0.33669654
+        },
+        {
+          "id": "5a765694360ff574f287",
+          "path": "app/config.py",
+          "start_line": 1,
+          "end_line": 16,
+          "score": 0.26511646
+        },
+        {
+          "id": "b2867bac68246798bb83",
+          "path": "app/storage.py",
+          "start_line": 1,
+          "end_line": 16,
+          "score": 0.2506069
+        },
+        {
+          "id": "bab38303abd85180f60d",
+          "path": "app/worker.py",
+          "start_line": 1,
+          "end_line": 15,
+          "score": 0.24845111
+        },
+        {
+          "id": "1629980bf82978ace82a",
+          "path": "app/agent.py",
+          "start_line": 1,
+          "end_line": 18,
+          "score": 0.22802208
+        },
+        {
+          "id": "19e4c4b88ae0fa4a82bb",
+          "path": "app/embedding.py",
+          "start_line": 1,
+          "end_line": 20,
+          "score": 0.12364766
+        }
+      ],
+      "citations": [],
+      "claim_assessments": [
+        true
+      ],
+      "refusal_detected": false,
+      "answer": "The measured indexing time for a 50,000-line repository is not provided in the supplied source code.",
+      "answer_correctness_score": 1.0,
+      "answer_relevancy_score": 1.0,
+      "judge_model": "gemini-3-flash-preview+nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "models": {
+        "embedding": "jina-code-embeddings-0.5b",
+        "embedding_dimensions": 896,
+        "generation": "gemini-3-flash-preview+nvidia/nemotron-3.5-super-vl-120b-a12b"
+      },
+      "latency_ms": 2617.899100005161,
+      "first_token_ms": 1342.8938340002787,
+      "input_tokens": 1042,
+      "output_tokens": 35,
+      "embedding_tokens": 22,
+      "judge_input_tokens": 1258,
+      "judge_output_tokens": 60,
+      "estimated_cost_usd": null,
+      "judge_cost_usd": null
+    },
+    {
+      "id": "q36",
+      "type": "unanswerable",
+      "answerable": false,
+      "evidence": [],
+      "retrieved": [
+        {
+          "path": "app/agent.py",
+          "start_line": 1,
+          "end_line": 18
+        },
+        {
+          "path": "app/retrieval.py",
+          "start_line": 1,
+          "end_line": 26
+        },
+        {
+          "path": "app/worker.py",
+          "start_line": 1,
+          "end_line": 15
+        },
+        {
+          "path": "app/storage.py",
+          "start_line": 1,
+          "end_line": 16
+        },
+        {
+          "path": "app/indexing.py",
+          "start_line": 1,
+          "end_line": 23
+        },
+        {
+          "path": "app/config.py",
+          "start_line": 1,
+          "end_line": 16
+        },
+        {
+          "path": "app/embedding.py",
+          "start_line": 1,
+          "end_line": 20
+        }
+      ],
+      "retrieved_details": [
+        {
+          "id": "1629980bf82978ace82a",
+          "path": "app/agent.py",
+          "start_line": 1,
+          "end_line": 18,
+          "score": 0.30794853
+        },
+        {
+          "id": "3f3967126d2997819921",
+          "path": "app/retrieval.py",
+          "start_line": 1,
+          "end_line": 26,
+          "score": 0.26469899
+        },
+        {
+          "id": "bab38303abd85180f60d",
+          "path": "app/worker.py",
+          "start_line": 1,
+          "end_line": 15,
+          "score": 0.09931311
+        },
+        {
+          "id": "b2867bac68246798bb83",
+          "path": "app/storage.py",
+          "start_line": 1,
+          "end_line": 16,
+          "score": 0.09070993
+        },
+        {
+          "id": "7733659fe5e8bc0ddf34",
+          "path": "app/indexing.py",
+          "start_line": 1,
+          "end_line": 23,
+          "score": 0.0644039
+        },
+        {
+          "id": "5a765694360ff574f287",
+          "path": "app/config.py",
+          "start_line": 1,
+          "end_line": 16,
+          "score": -0.00133688
+        },
+        {
+          "id": "19e4c4b88ae0fa4a82bb",
+          "path": "app/embedding.py",
+          "start_line": 1,
+          "end_line": 20,
+          "score": -0.04747426
+        }
+      ],
+      "citations": [
+        {
+          "path": "app/retrieval.py",
+          "start_line": 1,
+          "end_line": 26
+        }
+      ],
+      "claim_assessments": [
+        true,
+        true,
+        true
+      ],
+      "refusal_detected": false,
+      "answer": "The current retrieval algorithm is defined in app/retrieval.py, but the supplied evidence does not include any pull request information, so the introducing pull request cannot be identified.",
+      "answer_correctness_score": 1.0,
+      "answer_relevancy_score": 1.0,
+      "judge_model": "gemini-3-flash-preview+nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "models": {
+        "embedding": "jina-code-embeddings-0.5b",
+        "embedding_dimensions": 896,
+        "generation": "gemini-3-flash-preview+nvidia/nemotron-3.5-super-vl-120b-a12b"
+      },
+      "latency_ms": 2263.8278999947943,
+      "first_token_ms": 1154.4369849998475,
+      "input_tokens": 1047,
+      "output_tokens": 66,
+      "embedding_tokens": 13,
+      "judge_input_tokens": 1286,
+      "judge_output_tokens": 86,
+      "estimated_cost_usd": null,
+      "judge_cost_usd": null
+    },
+    {
+      "id": "q37",
+      "type": "unanswerable",
+      "answerable": false,
+      "evidence": [],
+      "retrieved": [
+        {
+          "path": "app/config.py",
+          "start_line": 1,
+          "end_line": 16
+        },
+        {
+          "path": "app/storage.py",
+          "start_line": 1,
+          "end_line": 16
+        },
+        {
+          "path": "app/retrieval.py",
+          "start_line": 1,
+          "end_line": 26
+        },
+        {
+          "path": "app/embedding.py",
+          "start_line": 1,
+          "end_line": 20
+        },
+        {
+          "path": "app/indexing.py",
+          "start_line": 1,
+          "end_line": 23
+        },
+        {
+          "path": "app/agent.py",
+          "start_line": 1,
+          "end_line": 18
+        },
+        {
+          "path": "app/worker.py",
+          "start_line": 1,
+          "end_line": 15
+        }
+      ],
+      "retrieved_details": [
+        {
+          "id": "5a765694360ff574f287",
+          "path": "app/config.py",
+          "start_line": 1,
+          "end_line": 16,
+          "score": 0.26131254
+        },
+        {
+          "id": "b2867bac68246798bb83",
+          "path": "app/storage.py",
+          "start_line": 1,
+          "end_line": 16,
+          "score": 0.258357
+        },
+        {
+          "id": "3f3967126d2997819921",
+          "path": "app/retrieval.py",
+          "start_line": 1,
+          "end_line": 26,
+          "score": 0.2118342
+        },
+        {
+          "id": "19e4c4b88ae0fa4a82bb",
+          "path": "app/embedding.py",
+          "start_line": 1,
+          "end_line": 20,
+          "score": 0.21104503
+        },
+        {
+          "id": "7733659fe5e8bc0ddf34",
+          "path": "app/indexing.py",
+          "start_line": 1,
+          "end_line": 23,
+          "score": 0.17982275
+        },
+        {
+          "id": "1629980bf82978ace82a",
+          "path": "app/agent.py",
+          "start_line": 1,
+          "end_line": 18,
+          "score": 0.1367581
+        },
+        {
+          "id": "bab38303abd85180f60d",
+          "path": "app/worker.py",
+          "start_line": 1,
+          "end_line": 15,
+          "score": 0.09637866
+        }
+      ],
+      "citations": [],
+      "claim_assessments": [
+        true
+      ],
+      "refusal_detected": false,
+      "answer": "No encryption key for protecting private repository tokens is present in the supplied source code.",
+      "answer_correctness_score": 1.0,
+      "answer_relevancy_score": 1.0,
+      "judge_model": "gemini-3-flash-preview+nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "models": {
+        "embedding": "jina-code-embeddings-0.5b",
+        "embedding_dimensions": 896,
+        "generation": "gemini-3-flash-preview+nvidia/nemotron-3.5-super-vl-120b-a12b"
+      },
+      "latency_ms": 2258.3853999967687,
+      "first_token_ms": 984.6784230003323,
+      "input_tokens": 1048,
+      "output_tokens": 27,
+      "embedding_tokens": 15,
+      "judge_input_tokens": 1272,
+      "judge_output_tokens": 52,
+      "estimated_cost_usd": null,
+      "judge_cost_usd": null
+    },
+    {
+      "id": "q38",
+      "type": "unanswerable",
+      "answerable": false,
+      "evidence": [],
+      "retrieved": [
+        {
+          "path": "app/embedding.py",
+          "start_line": 1,
+          "end_line": 20
+        },
+        {
+          "path": "app/config.py",
+          "start_line": 1,
+          "end_line": 16
+        },
+        {
+          "path": "app/agent.py",
+          "start_line": 1,
+          "end_line": 18
+        },
+        {
+          "path": "app/storage.py",
+          "start_line": 1,
+          "end_line": 16
+        },
+        {
+          "path": "app/indexing.py",
+          "start_line": 1,
+          "end_line": 23
+        },
+        {
+          "path": "app/worker.py",
+          "start_line": 1,
+          "end_line": 15
+        },
+        {
+          "path": "app/retrieval.py",
+          "start_line": 1,
+          "end_line": 26
+        }
+      ],
+      "retrieved_details": [
+        {
+          "id": "19e4c4b88ae0fa4a82bb",
+          "path": "app/embedding.py",
+          "start_line": 1,
+          "end_line": 20,
+          "score": 0.06501979
+        },
+        {
+          "id": "5a765694360ff574f287",
+          "path": "app/config.py",
+          "start_line": 1,
+          "end_line": 16,
+          "score": 0.06263105
+        },
+        {
+          "id": "1629980bf82978ace82a",
+          "path": "app/agent.py",
+          "start_line": 1,
+          "end_line": 18,
+          "score": 0.00106971
+        },
+        {
+          "id": "b2867bac68246798bb83",
+          "path": "app/storage.py",
+          "start_line": 1,
+          "end_line": 16,
+          "score": -0.00262011
+        },
+        {
+          "id": "7733659fe5e8bc0ddf34",
+          "path": "app/indexing.py",
+          "start_line": 1,
+          "end_line": 23,
+          "score": -0.0235363
+        },
+        {
+          "id": "bab38303abd85180f60d",
+          "path": "app/worker.py",
+          "start_line": 1,
+          "end_line": 15,
+          "score": -0.03574745
+        },
+        {
+          "id": "3f3967126d2997819921",
+          "path": "app/retrieval.py",
+          "start_line": 1,
+          "end_line": 26,
+          "score": -0.04196396
+        }
+      ],
+      "citations": [],
+      "claim_assessments": [
+        true
+      ],
+      "refusal_detected": false,
+      "answer": "The supplied source code does not contain any browser cookie name or login session information.",
+      "answer_correctness_score": 1.0,
+      "answer_relevancy_score": 1.0,
+      "judge_model": "gemini-3-flash-preview+nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "models": {
+        "embedding": "jina-code-embeddings-0.5b",
+        "embedding_dimensions": 896,
+        "generation": "gemini-3-flash-preview+nvidia/nemotron-3.5-super-vl-120b-a12b"
+      },
+      "latency_ms": 2815.31529998756,
+      "first_token_ms": 1352.3957019997397,
+      "input_tokens": 1040,
+      "output_tokens": 27,
+      "embedding_tokens": 15,
+      "judge_input_tokens": 1259,
+      "judge_output_tokens": 52,
+      "estimated_cost_usd": null,
+      "judge_cost_usd": null
+    },
+    {
+      "id": "q39",
+      "type": "unanswerable",
+      "answerable": false,
+      "evidence": [],
+      "retrieved": [
+        {
+          "path": "app/config.py",
+          "start_line": 1,
+          "end_line": 16
+        },
+        {
+          "path": "app/embedding.py",
+          "start_line": 1,
+          "end_line": 20
+        },
+        {
+          "path": "app/worker.py",
+          "start_line": 1,
+          "end_line": 15
+        },
+        {
+          "path": "app/agent.py",
+          "start_line": 1,
+          "end_line": 18
+        },
+        {
+          "path": "app/retrieval.py",
+          "start_line": 1,
+          "end_line": 26
+        },
+        {
+          "path": "app/indexing.py",
+          "start_line": 1,
+          "end_line": 23
+        },
+        {
+          "path": "app/storage.py",
+          "start_line": 1,
+          "end_line": 16
+        }
+      ],
+      "retrieved_details": [
+        {
+          "id": "5a765694360ff574f287",
+          "path": "app/config.py",
+          "start_line": 1,
+          "end_line": 16,
+          "score": 0.04862939
+        },
+        {
+          "id": "19e4c4b88ae0fa4a82bb",
+          "path": "app/embedding.py",
+          "start_line": 1,
+          "end_line": 20,
+          "score": 0.00492476
+        },
+        {
+          "id": "bab38303abd85180f60d",
+          "path": "app/worker.py",
+          "start_line": 1,
+          "end_line": 15,
+          "score": -0.00105577
+        },
+        {
+          "id": "1629980bf82978ace82a",
+          "path": "app/agent.py",
+          "start_line": 1,
+          "end_line": 18,
+          "score": -0.03580801
+        },
+        {
+          "id": "3f3967126d2997819921",
+          "path": "app/retrieval.py",
+          "start_line": 1,
+          "end_line": 26,
+          "score": -0.05971102
+        },
+        {
+          "id": "7733659fe5e8bc0ddf34",
+          "path": "app/indexing.py",
+          "start_line": 1,
+          "end_line": 23,
+          "score": -0.08118535
+        },
+        {
+          "id": "b2867bac68246798bb83",
+          "path": "app/storage.py",
+          "start_line": 1,
+          "end_line": 16,
+          "score": -0.11247974
+        }
+      ],
+      "citations": [],
+      "claim_assessments": [
+        true
+      ],
+      "refusal_detected": false,
+      "answer": "The frontend's default color theme is not specified in the provided source code.",
+      "answer_correctness_score": 1.0,
+      "answer_relevancy_score": 1.0,
+      "judge_model": "gemini-3-flash-preview+nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "models": {
+        "embedding": "jina-code-embeddings-0.5b",
+        "embedding_dimensions": 896,
+        "generation": "gemini-3-flash-preview+nvidia/nemotron-3.5-super-vl-120b-a12b"
+      },
+      "latency_ms": 1950.1275999937207,
+      "first_token_ms": 963.5084589999678,
+      "input_tokens": 1059,
+      "output_tokens": 26,
+      "embedding_tokens": 13,
+      "judge_input_tokens": 1273,
+      "judge_output_tokens": 51,
+      "estimated_cost_usd": null,
+      "judge_cost_usd": null
+    },
+    {
+      "id": "q40",
+      "type": "unanswerable",
+      "answerable": false,
+      "evidence": [],
+      "retrieved": [
+        {
+          "path": "app/config.py",
+          "start_line": 1,
+          "end_line": 16
+        },
+        {
+          "path": "app/worker.py",
+          "start_line": 1,
+          "end_line": 15
+        },
+        {
+          "path": "app/retrieval.py",
+          "start_line": 1,
+          "end_line": 26
+        },
+        {
+          "path": "app/indexing.py",
+          "start_line": 1,
+          "end_line": 23
+        },
+        {
+          "path": "app/agent.py",
+          "start_line": 1,
+          "end_line": 18
+        },
+        {
+          "path": "app/storage.py",
+          "start_line": 1,
+          "end_line": 16
+        },
+        {
+          "path": "app/embedding.py",
+          "start_line": 1,
+          "end_line": 20
+        }
+      ],
+      "retrieved_details": [
+        {
+          "id": "5a765694360ff574f287",
+          "path": "app/config.py",
+          "start_line": 1,
+          "end_line": 16,
+          "score": 0.36336341
+        },
+        {
+          "id": "bab38303abd85180f60d",
+          "path": "app/worker.py",
+          "start_line": 1,
+          "end_line": 15,
+          "score": 0.24189125
+        },
+        {
+          "id": "3f3967126d2997819921",
+          "path": "app/retrieval.py",
+          "start_line": 1,
+          "end_line": 26,
+          "score": 0.22119414
+        },
+        {
+          "id": "7733659fe5e8bc0ddf34",
+          "path": "app/indexing.py",
+          "start_line": 1,
+          "end_line": 23,
+          "score": 0.19389994
+        },
+        {
+          "id": "1629980bf82978ace82a",
+          "path": "app/agent.py",
+          "start_line": 1,
+          "end_line": 18,
+          "score": 0.1651624
+        },
+        {
+          "id": "b2867bac68246798bb83",
+          "path": "app/storage.py",
+          "start_line": 1,
+          "end_line": 16,
+          "score": 0.14407365
+        },
+        {
+          "id": "19e4c4b88ae0fa4a82bb",
+          "path": "app/embedding.py",
+          "start_line": 1,
+          "end_line": 20,
+          "score": 0.13657178
+        }
+      ],
+      "citations": [],
+      "claim_assessments": [
+        true
+      ],
+      "refusal_detected": false,
+      "answer": "The p95 latency of the production vector database is not specified in the provided source code.",
+      "answer_correctness_score": 1.0,
+      "answer_relevancy_score": 1.0,
+      "judge_model": "gemini-3-flash-preview+nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "models": {
+        "embedding": "jina-code-embeddings-0.5b",
+        "embedding_dimensions": 896,
+        "generation": "gemini-3-flash-preview+nvidia/nemotron-3.5-super-vl-120b-a12b"
+      },
+      "latency_ms": 2040.1143000053708,
+      "first_token_ms": 947.0387100000153,
+      "input_tokens": 1111,
+      "output_tokens": 30,
+      "embedding_tokens": 17,
+      "judge_input_tokens": 1330,
+      "judge_output_tokens": 55,
+      "estimated_cost_usd": null,
+      "judge_cost_usd": null
+    }
+  ]
+}

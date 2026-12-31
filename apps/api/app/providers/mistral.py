@@ -10,6 +10,9 @@ import httpx
 
 from app.core.config import Settings, settings
 from app.core.metrics import metrics
+from app.providers.errors import ProviderError
+from app.providers.jina import JinaEmbeddingProvider
+from app.providers.local import LocalHashEmbeddingProvider
 
 API_ROOT = "https://api.mistral.ai/v1"
 RETRYABLE_STATUS_CODES = {429, 500, 502, 503, 504}
@@ -17,7 +20,7 @@ MAX_RETRY_DELAY_SECONDS = 65.0
 EMBEDDING_BATCH_SIZE = 64
 
 
-class MistralProviderError(RuntimeError):
+class MistralProviderError(ProviderError):
     """A sanitized Mistral request failure that never includes credentials or source text."""
 
     def __init__(self, *args: object) -> None:
@@ -26,6 +29,8 @@ class MistralProviderError(RuntimeError):
 
 
 class MistralEmbeddingProvider:
+    provider_name = "mistral"
+
     def __init__(
         self,
         config: Settings,
@@ -140,7 +145,25 @@ class MistralEmbeddingProvider:
 
 def build_embedding_provider(
     config: Settings = settings,
-) -> MistralEmbeddingProvider | None:
+) -> MistralEmbeddingProvider | JinaEmbeddingProvider | LocalHashEmbeddingProvider | None:
+    provider_name = (config.embedding_provider or "mistral").strip().casefold()
+    if provider_name == "local":
+        return LocalHashEmbeddingProvider(
+            embedding_model=config.local_embedding_model,
+            embedding_dimensions=config.local_embedding_dimensions,
+        )
+    if provider_name == "jina":
+        if not config.jina_api_key:
+            return None
+        return JinaEmbeddingProvider(
+            config,
+            embedding_model=config.jina_embedding_model,
+            embedding_dimensions=config.jina_embedding_dimensions,
+            timeout_seconds=config.jina_timeout_seconds,
+            max_attempts=config.jina_max_attempts,
+        )
+    if provider_name != "mistral":
+        raise ValueError(f"Unsupported EMBEDDING_PROVIDER: {config.embedding_provider!r}")
     if not config.mistral_api_key:
         return None
     return MistralEmbeddingProvider(

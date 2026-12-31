@@ -9,7 +9,7 @@ from fastapi import FastAPI, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, PlainTextResponse
 
-from app.agent.gemini_runtime import build_agent_runtime
+from app.agent.nvidia_runtime import build_agent_runtime
 from app.api.v1.auth import router as auth_router
 from app.api.v1.chat import router as chat_router
 from app.api.v1.router import router as api_router
@@ -34,9 +34,11 @@ async def lifespan(_: FastAPI) -> AsyncGenerator[None, None]:
     app.state.embedding_provider = embedding_provider
     logger.info(
         "agent_provider=%s model=%s embedding_provider=%s embedding_model=%s",
-        "gemini" if runtime is not None else "none",
+        runtime.provider_name if runtime is not None else "none",
         runtime.model_name if runtime is not None else "none",
-        "mistral" if embedding_provider is not None else "none",
+        getattr(embedding_provider, "provider_name", "none")
+        if embedding_provider is not None
+        else "none",
         embedding_provider.embedding_model if embedding_provider is not None else "none",
     )
     try:

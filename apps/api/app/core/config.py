@@ -17,18 +17,24 @@ class Settings(BaseSettings):
     access_token_minutes: int = 15
     refresh_token_days: int = 30
     allowed_origins: str = "http://localhost:3000"
-    gemini_api_key: str | None = None
+    nvidia_nim_api_key: str | None = None
     mistral_api_key: str | None = None
-    gemini_generation_model: str = "gemini-3-flash-preview"
-    gemini_timeout_seconds: float = 45
-    gemini_max_attempts: int = 3
-    gemini_input_cost_per_million_usd: float | None = None
-    gemini_output_cost_per_million_usd: float | None = None
+    jina_api_key: str | None = None
+    nvidia_nim_generation_model: str = "nvidia/nemotron-3.5-super-vl-120b-a12b"
+    nvidia_nim_timeout_seconds: float = 60
+    nvidia_nim_max_attempts: int = 2
+    embedding_provider: str = "mistral"
     mistral_embedding_model: str = "mistral-embed"
     mistral_embedding_dimensions: int = 1024
     mistral_embedding_cost_per_million_usd: float | None = None
     mistral_timeout_seconds: float = 45
     mistral_max_attempts: int = 3
+    jina_embedding_model: str = "jina-code-embeddings-0.5b"
+    jina_embedding_dimensions: int = 896
+    jina_timeout_seconds: float = 45
+    jina_max_attempts: int = 3
+    local_embedding_model: str = "local-hash-v1"
+    local_embedding_dimensions: int = 1024
     eval_fixture_root: str | None = None
     ingestion_staging_dir: str = ".ingestion-staging"
 
@@ -51,6 +57,13 @@ class Settings(BaseSettings):
     def validate_embedding_dimensions(cls, value: int) -> int:
         if value <= 0:
             raise ValueError("MISTRAL_EMBEDDING_DIMENSIONS must be positive")
+        return value
+
+    @field_validator("local_embedding_dimensions")
+    @classmethod
+    def validate_local_embedding_dimensions(cls, value: int) -> int:
+        if value <= 0:
+            raise ValueError("LOCAL_EMBEDDING_DIMENSIONS must be positive")
         return value
 
     @model_validator(mode="after")

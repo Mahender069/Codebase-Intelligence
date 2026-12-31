@@ -449,6 +449,11 @@ async def test_history_sync_and_code_index_commit_together(monkeypatch) -> None:
         monkeypatch.setattr(ingestion_service, "AsyncSessionLocal", session_factory)
         monkeypatch.setattr(ingestion_service, "fetch_public_github_zip", fake_fetch_archive)
         monkeypatch.setattr(ingestion_service, "fetch_public_github_history", fake_fetch_history)
+        monkeypatch.setattr(
+            ingestion_service,
+            "build_embedding_provider",
+            lambda *_args, **_kwargs: None,
+        )
         await ingestion_service.process_ingestion_job(job_id)
 
         async with session_factory() as session:

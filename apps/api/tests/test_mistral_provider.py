@@ -139,10 +139,13 @@ async def test_embed_texts_rejects_invalid_dimensions(
 
 
 def test_build_embedding_provider_requires_key_and_uses_configured_model() -> None:
-    assert build_embedding_provider(Settings(mistral_api_key=None)) is None
+    assert build_embedding_provider(
+        Settings(embedding_provider="mistral", mistral_api_key=None)
+    ) is None
 
     provider = build_embedding_provider(
         Settings(
+            embedding_provider="mistral",
             mistral_api_key="test-key",
             mistral_embedding_model="mistral-test-embed",
             mistral_embedding_dimensions=1024,

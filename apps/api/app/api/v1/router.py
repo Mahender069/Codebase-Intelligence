@@ -9,7 +9,7 @@ from starlette.datastructures import UploadFile
 
 from app.api.dependencies import Principal, require_principal
 from app.core.config import settings
-from app.providers.gemini import GeminiProviderError
+from app.providers.errors import ProviderError
 from app.services.evaluation_rag import (
     FixtureNotIndexedError,
     answer_fixture_question,
@@ -50,7 +50,7 @@ async def index_evaluation_fixture() -> dict[str, Any]:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Not found")
     try:
         return await index_fixture()
-    except GeminiProviderError as error:
+    except ProviderError as error:
         logger.warning("Evaluation fixture embedding provider failed")
         raise HTTPException(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
@@ -128,7 +128,7 @@ async def query_repository(payload: QueryRequest) -> QueryResponse:
             status_code=status.HTTP_409_CONFLICT,
             detail="Index the evaluation fixture before querying it",
         ) from error
-    except GeminiProviderError as error:
+    except ProviderError as error:
         logger.warning("Evaluation query provider failed")
         raise HTTPException(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,

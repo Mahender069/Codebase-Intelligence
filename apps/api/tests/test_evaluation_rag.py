@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 
 from app.core.config import Settings
-from app.providers.gemini import GenerationResult
+from app.providers.types import GenerationResult
 from app.services import evaluation_rag
 from app.services.evaluation_rag import (
     FixtureChunk,
@@ -57,7 +57,7 @@ def test_fixture_chunking_records_real_source_line_bounds(tmp_path: Path) -> Non
 
 
 def test_cost_is_unavailable_without_actual_usage_or_configured_rates() -> None:
-    no_rates = Settings(gemini_api_key="not-used")
+    no_rates = Settings()
     assert (
         estimate_cost(
             no_rates,
@@ -68,17 +68,17 @@ def test_cost_is_unavailable_without_actual_usage_or_configured_rates() -> None:
         is None
     )
     configured = Settings(
-        gemini_api_key="not-used",
         mistral_embedding_cost_per_million_usd=1.0,
-        gemini_input_cost_per_million_usd=2.0,
-        gemini_output_cost_per_million_usd=3.0,
     )
-    assert estimate_cost(
-        configured,
-        embedding_tokens=20,
-        input_tokens=30,
-        output_tokens=10,
-    ) == pytest.approx((20 + 60 + 30) / 1_000_000)
+    assert (
+        estimate_cost(
+            configured,
+            embedding_tokens=20,
+            input_tokens=30,
+            output_tokens=10,
+        )
+        is None
+    )
     assert (
         estimate_cost(
             configured,
@@ -177,7 +177,7 @@ async def test_citations_are_limited_to_evidence_sent_to_generation(monkeypatch)
 @pytest.mark.asyncio
 async def test_independent_judge_uses_reference_and_evidence() -> None:
     from eval.dataset import EvaluationCase
-    from eval.judge import GeminiAnswerJudge
+    from eval.judge import NvidiaAnswerJudge
 
     case = EvaluationCase(
         id="judge-1",
@@ -188,7 +188,7 @@ async def test_independent_judge_uses_reference_and_evidence() -> None:
         evidence=({"path": "app/config.py", "start_line": 3, "end_line": 3},),
         answerable=True,
     )
-    judge = GeminiAnswerJudge(Settings(gemini_api_key="not-used"), provider=FakeProvider())
+    judge = NvidiaAnswerJudge(Settings(), provider=FakeProvider())
     result = await judge.evaluate(
         case,
         "The configured value is 12.",

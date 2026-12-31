@@ -60,6 +60,7 @@ _DENSE_QUERY = """
     """
 _INDEXED_VECTOR_TYPES = {
     768: ("embedding::vector(768)", "vector(768)"),
+    896: ("embedding::vector(896)", "vector(896)"),
     1024: ("embedding::vector(1024)", "vector(1024)"),
 }
 _IDENTIFIER_TOKEN = re.compile(r"[A-Za-z_$][A-Za-z0-9_$]*")

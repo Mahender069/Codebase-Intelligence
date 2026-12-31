@@ -11,12 +11,11 @@ from typing import Any
 from pydantic import BaseModel, Field, ValidationError
 
 from app.core.config import Settings, settings
-from app.providers.gemini import GeminiProvider, GeminiProviderError
-from app.providers.mistral import (
-    MistralEmbeddingProvider,
-    MistralProviderError,
-    build_embedding_provider,
-)
+from app.providers.errors import ProviderError
+from app.providers.jina import JinaEmbeddingProvider
+from app.providers.local import LocalHashEmbeddingProvider
+from app.providers.mistral import MistralEmbeddingProvider, build_embedding_provider
+from app.providers.registry import GenerationProvider, build_generation_provider
 
 CHUNK_SIZE_LINES = 80
 CHUNK_OVERLAP_LINES = 12
@@ -90,20 +89,15 @@ def fixture_root() -> Path:
 
 def fixture_embedding_provider(
     current_settings: Settings = settings,
-) -> MistralEmbeddingProvider:
+) -> MistralEmbeddingProvider | JinaEmbeddingProvider | LocalHashEmbeddingProvider:
     provider = build_embedding_provider(current_settings)
     if provider is None:
-        raise MistralProviderError("MISTRAL_API_KEY is not configured")
+        raise ProviderError("No embedding provider is configured")
     return provider
 
 
-def fixture_generation_provider(current_settings: Settings = settings) -> GeminiProvider:
-    return GeminiProvider(
-        current_settings,
-        generation_model=current_settings.gemini_generation_model,
-        timeout_seconds=current_settings.gemini_timeout_seconds,
-        max_attempts=current_settings.gemini_max_attempts,
-    )
+def fixture_generation_provider(current_settings: Settings = settings) -> GenerationProvider:
+    return build_generation_provider(current_settings)
 
 
 async def index_fixture(root: Path | None = None) -> dict[str, Any]:
@@ -173,7 +167,7 @@ async def answer_fixture_question(
         raise ValueError("Query embedding model differs from the indexed fixture model")
     query_vectors, embedding_tokens = await embedding_provider.embed_texts([question])
     if not query_vectors:
-        raise MistralProviderError("Mistral returned no query embedding")
+        raise ProviderError("Embedding provider returned no query embedding")
     hits = dense_search(query_vectors[0], current_index.chunks, top_k)
     evidence = [
         {
@@ -214,8 +208,8 @@ async def answer_fixture_question(
     try:
         generated = GeneratedAnswer.model_validate_json(generation.text)
     except ValidationError as error:
-        raise GeminiProviderError(
-            "Gemini returned an answer that did not match the response schema"
+        raise ProviderError(
+            "Generation provider returned an answer that did not match the response schema"
         ) from error
 
     allowed = {chunk.id: chunk for chunk, _score in generation_hits}
@@ -320,8 +314,8 @@ def estimate_cost(
 ) -> float | None:
     rates = (
         (embedding_tokens, current_settings.mistral_embedding_cost_per_million_usd),
-        (input_tokens, current_settings.gemini_input_cost_per_million_usd),
-        (output_tokens, current_settings.gemini_output_cost_per_million_usd),
+        (input_tokens, None),
+        (output_tokens, None),
     )
     if any(tokens is None for tokens, _rate in rates):
         return None

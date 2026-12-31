@@ -15,7 +15,7 @@ from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Any, Protocol
 
-from app.providers.gemini import GeminiProviderError
+from app.providers.nvidia_nim import NvidiaNimProviderError
 from eval.dataset import EvaluationCase, load_dataset
 from eval.judge import Judge, JudgeResult
 from eval.metrics.retrieval import (
@@ -23,6 +23,7 @@ from eval.metrics.retrieval import (
     MetricResult,
     mean_metric,
     ndcg_at_k,
+    precision_at_k,
     ratio_metric,
     recall_at_k,
     reciprocal_rank,
@@ -87,6 +88,7 @@ class QueryRecord:
     judge_input_tokens: int | None = None
     judge_output_tokens: int | None = None
     judge_cost_usd: float | None = None
+    answer_relevancy_score: float | None = None
 
 
 @dataclass(frozen=True)
@@ -117,7 +119,9 @@ class FastApiQueryClient:
     async def query(self, question: str, repo: str) -> Mapping[str, Any]:
         # Ground-truth answers, evidence paths, and labels are intentionally excluded.
         payload = {"query": question, "repo_url": repo}
-        result = await asyncio.to_thread(self._request, "POST", "/api/v1/query", payload)
+        result = await asyncio.to_thread(
+            self._request, "POST", "/api/v1/query", payload
+        )
         if not isinstance(result, dict):
             raise BaselineBlocked("API query response must be a JSON object")
         return result
@@ -136,7 +140,9 @@ class FastApiQueryClient:
             method=method,
         )
         try:
-            with urllib.request.urlopen(request, timeout=self.timeout_seconds) as response:
+            with urllib.request.urlopen(
+                request, timeout=self.timeout_seconds
+            ) as response:
                 body = response.read()
         except (urllib.error.URLError, TimeoutError) as error:
             raise BaselineBlocked(
@@ -149,7 +155,11 @@ class FastApiQueryClient:
 
 
 def _number(value: Any) -> float | None:
-    if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
+    if (
+        isinstance(value, bool)
+        or not isinstance(value, (int, float))
+        or not math.isfinite(value)
+    ):
         return None
     return float(value)
 
@@ -166,7 +176,9 @@ def _as_spans(value: Any, label: str) -> tuple[EvidenceSpan, ...]:
     spans: list[EvidenceSpan] = []
     for entry in value:
         if not isinstance(entry, dict):
-            raise BaselineBlocked(f"API response field {label!r} contains a non-object item")
+            raise BaselineBlocked(
+                f"API response field {label!r} contains a non-object item"
+            )
         path = entry.get("path", entry.get("filePath", entry.get("file_path")))
         start = entry.get("start_line", entry.get("startLine"))
         end = entry.get("end_line", entry.get("endLine"))
@@ -183,7 +195,9 @@ def _as_spans(value: Any, label: str) -> tuple[EvidenceSpan, ...]:
             raise BaselineBlocked(
                 f"API response field {label!r} must include path, start_line, and end_line"
             )
-        spans.append({"path": path.replace("\\", "/"), "start_line": start, "end_line": end})
+        spans.append(
+            {"path": path.replace("\\", "/"), "start_line": start, "end_line": end}
+        )
     return tuple(spans)
 
 
@@ -247,7 +261,9 @@ def _parse_query_response(
     if not isinstance(answer, str):
         raise BaselineBlocked(f"API response for {case.id} is missing a string answer")
 
-    retrieved_key = "retrievedChunks" if "retrievedChunks" in response else "retrieved_chunks"
+    retrieved_key = (
+        "retrievedChunks" if "retrievedChunks" in response else "retrieved_chunks"
+    )
     if retrieved_key not in response:
         raise BaselineBlocked(
             "The API answered but returned no retrievedChunks evidence. "
@@ -275,7 +291,9 @@ def _parse_query_response(
         or not isinstance(generation_model, str)
         or not generation_model
     ):
-        raise BaselineBlocked("API response is missing embedding or generation model identity")
+        raise BaselineBlocked(
+            "API response is missing embedding or generation model identity"
+        )
 
     usage = response.get("usage")
     usage_data = usage if isinstance(usage, dict) else {}
@@ -317,7 +335,9 @@ async def execute_cases(
         or _int(index_info.get("chunk_count")) is None
         or _int(index_info.get("chunk_count")) == 0
     ):
-        raise BaselineBlocked("Fixture indexing response is missing dense index metadata")
+        raise BaselineBlocked(
+            "Fixture indexing response is missing dense index metadata"
+        )
     results: list[QueryRecord] = []
     for case in cases:
         started = time.perf_counter()
@@ -339,6 +359,7 @@ async def execute_cases(
                 judge_input_tokens=judged.input_tokens,
                 judge_output_tokens=judged.output_tokens,
                 judge_cost_usd=judged.cost_usd,
+                answer_relevancy_score=judged.answer_relevancy_score,
             )
         )
     return EvaluationBatch(records=tuple(results), index=index_info)
@@ -357,11 +378,23 @@ def _metric_summary(
     recall_metrics: dict[str, MetricResult] = {}
     for k in (1, 5, 10):
         recall_metrics[f"recall_at_{k}"] = mean_metric(
-            [recall_at_k(record.case.evidence, record.retrieved, k) for record in answerable]
+            [
+                recall_at_k(record.case.evidence, record.retrieved, k)
+                for record in answerable
+            ]
         )
 
     mrr = mean_metric(
-        [reciprocal_rank(record.case.evidence, record.retrieved) for record in answerable]
+        [
+            reciprocal_rank(record.case.evidence, record.retrieved)
+            for record in answerable
+        ]
+    )
+    precision_at_5 = mean_metric(
+        [
+            precision_at_k(record.case.evidence, record.retrieved, 5)
+            for record in answerable
+        ]
     )
     ndcg = mean_metric(
         [ndcg_at_k(record.case.evidence, record.retrieved, 10) for record in answerable]
@@ -383,9 +416,16 @@ def _metric_summary(
     )
     refusal_accuracy = ratio_metric(refusals_correct, len(records))
 
-    judged = [record.judgment_score for record in records if record.judgment_score is not None]
+    judged = [
+        record.judgment_score for record in records if record.judgment_score is not None
+    ]
     answer_correctness = mean_metric(judged)
-    judge_models = sorted({record.judge_model for record in records if record.judge_model})
+    answer_relevancy = mean_metric(
+        [record.answer_relevancy_score for record in records]
+    )
+    judge_models = sorted(
+        {record.judge_model for record in records if record.judge_model}
+    )
     judge_settings = [
         record.judge_settings for record in records if record.judge_settings is not None
     ]
@@ -419,15 +459,19 @@ def _metric_summary(
         total_input_tokens = None
     index_cost = _number(index_info.get("estimated_cost_usd"))
     total_cost = (
-        sum(costs) + index_cost if len(costs) == len(records) and index_cost is not None else None
+        sum(costs) + index_cost
+        if len(costs) == len(records) and index_cost is not None
+        else None
     )
     return {
         **recall_metrics,
         "mrr": mrr,
+        "precision_at_5": precision_at_5,
         "ndcg_at_10": ndcg,
         "faithfulness": faithfulness,
         "citation_accuracy": citation_accuracy,
         "answer_correctness": answer_correctness,
+        "answer_relevancy": answer_relevancy,
         "refusal_accuracy": refusal_accuracy,
         "latency_ms": {
             "mean": statistics.mean(latencies) if latencies else None,
@@ -470,7 +514,9 @@ def build_result(
     index_info: Mapping[str, Any],
 ) -> dict[str, Any]:
     if len(records) != 40:
-        raise ValueError(f"Refusing to save incomplete evaluation: expected 40, got {len(records)}")
+        raise ValueError(
+            f"Refusing to save incomplete evaluation: expected 40, got {len(records)}"
+        )
     distribution = Counter(record.case.type for record in records)
     return {
         "schema_version": 1,
@@ -495,7 +541,10 @@ def build_result(
                 "evidence": list(record.case.evidence),
                 "retrieved": list(record.retrieved),
                 "retrieved_details": [
-                    {key: detail[key] for key in ("id", "path", "start_line", "end_line", "score")}
+                    {
+                        key: detail[key]
+                        for key in ("id", "path", "start_line", "end_line", "score")
+                    }
                     for detail in record.retrieved_details
                 ],
                 "citations": list(record.citations),
@@ -503,6 +552,7 @@ def build_result(
                 "refusal_detected": is_refusal(record.answer),
                 "answer": record.answer,
                 "answer_correctness_score": record.judgment_score,
+                "answer_relevancy_score": record.answer_relevancy_score,
                 "judge_model": record.judge_model,
                 "models": {
                     "embedding": record.embedding_model,
@@ -531,10 +581,12 @@ def render_markdown(result: Mapping[str, Any]) -> str:
         ("Recall@5", metrics["recall_at_5"]),
         ("Recall@10", metrics["recall_at_10"]),
         ("MRR", metrics["mrr"]),
+        ("Precision@5", metrics["precision_at_5"]),
         ("nDCG@10", metrics["ndcg_at_10"]),
         ("Faithfulness", metrics["faithfulness"]),
         ("Citation accuracy", metrics["citation_accuracy"]),
         ("Answer correctness (LLM judge)", metrics["answer_correctness"]),
+        ("Answer relevancy (LLM judge)", metrics["answer_relevancy"]),
         ("Refusal accuracy", metrics["refusal_accuracy"]),
     ]
     output = [
@@ -551,7 +603,9 @@ def render_markdown(result: Mapping[str, Any]) -> str:
     for label, item in rows:
         value = item["value"]
         rendered = "n/a" if value is None else f"{value:.4f}"
-        output.append(f"| {label} | {rendered} | {item['numerator']:.4f} | {item['denominator']} |")
+        output.append(
+            f"| {label} | {rendered} | {item['numerator']:.4f} | {item['denominator']} |"
+        )
     latency = metrics["latency_ms"]
     first_token = metrics["first_token_latency_ms"]
     tokens = metrics["token_usage"]
@@ -587,10 +641,12 @@ async def run(
         raise BaselineBlocked(f"Configuration {config!r} is not implemented in Phase 1")
     cases = load_dataset(DATASET, FIXTURE_ROOT)
     timeout = float(os.environ.get("RAG_EVAL_TIMEOUT_SECONDS", "30"))
-    from eval.judge import GeminiAnswerJudge
+    from eval.judge import NvidiaAnswerJudge
 
-    active_judge = judge or GeminiAnswerJudge()
-    batch = await execute_cases(cases, FastApiQueryClient(api_url, timeout), active_judge)
+    active_judge = judge or NvidiaAnswerJudge()
+    batch = await execute_cases(
+        cases, FastApiQueryClient(api_url, timeout), active_judge
+    )
     result = build_result(batch.records, batch.index)
 
     output_dir.mkdir(parents=True, exist_ok=True)
@@ -604,8 +660,12 @@ async def run(
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Run the codebase Q&A evaluation harness")
-    parser.add_argument("--config", required=True, choices=["A", "B", "C", "D", "E", "F"])
+    parser = argparse.ArgumentParser(
+        description="Run the codebase Q&A evaluation harness"
+    )
+    parser.add_argument(
+        "--config", required=True, choices=["A", "B", "C", "D", "E", "F"]
+    )
     parser.add_argument("--out", type=Path, default=ROOT / "results")
     parser.add_argument(
         "--api-url",
@@ -617,8 +677,8 @@ def main() -> int:
         output = asyncio.run(run(args.config, args.out, args.api_url))
     except BaselineBlocked as error:
         parser.exit(2, f"BLOCKED: {error}\n")
-    except GeminiProviderError as error:
-        parser.exit(2, f"BLOCKED: independent Gemini judge failed: {error}\n")
+    except NvidiaNimProviderError as error:
+        parser.exit(2, f"BLOCKED: NVIDIA NIM judge failed: {error}\n")
     except (ValueError, OSError) as error:
         parser.exit(1, f"Evaluation failed: {error}\n")
     print(f"Evaluation output: {output}")

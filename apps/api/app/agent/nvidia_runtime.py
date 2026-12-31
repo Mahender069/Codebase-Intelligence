@@ -18,7 +18,10 @@ from app.agent.types import (
     ToolPlan,
 )
 from app.core.config import Settings, settings
-from app.providers.gemini import GeminiProvider, GeminiProviderError, GenerationResult
+from app.providers.errors import ProviderError
+from app.providers.nvidia_nim import NvidiaNimProviderError
+from app.providers.registry import build_generation_provider
+from app.providers.types import GenerationProvider, GenerationResult
 
 PLAN_MAX_OUTPUT_TOKENS = 512
 GRADE_MAX_OUTPUT_TOKENS = 256
@@ -39,18 +42,28 @@ class _UsageAccumulator:
     calls: int = 0
 
 
-class GeminiAgentRuntime(AgentRuntime):
-    def __init__(self, provider: GeminiProvider, *, config: Settings = settings) -> None:
+class NvidiaAgentRuntime(AgentRuntime):
+    def __init__(
+        self,
+        provider: GenerationProvider,
+        *,
+        config: Settings = settings,
+        provider_name: str = "nvidia-nim",
+        error_type: type[ProviderError] = NvidiaNimProviderError,
+    ) -> None:
         self._provider = provider
         self._config = config
+        self._runtime_provider_name = provider_name
+        self._provider_label = provider_name.capitalize()
+        self._error_type = error_type
         self._usage: ContextVar[_UsageAccumulator | None] = ContextVar(
-            f"gemini_agent_usage_{id(self)}",
+            f"nvidia_agent_usage_{id(self)}",
             default=None,
         )
 
     @property
     def provider_name(self) -> str:
-        return "gemini"
+        return self._runtime_provider_name
 
     @property
     def model_name(self) -> str:
@@ -82,7 +95,9 @@ class GeminiAgentRuntime(AgentRuntime):
         try:
             return ToolPlan.model_validate(raw)
         except ValidationError as error:
-            raise GeminiProviderError("Gemini returned an invalid tool plan") from error
+            raise self._error_type(
+                f"{self._provider_label} returned an invalid tool plan"
+            ) from error
 
     async def grade(
         self,
@@ -100,7 +115,9 @@ class GeminiAgentRuntime(AgentRuntime):
         try:
             return EvidenceGrade.model_validate(raw)
         except ValidationError as error:
-            raise GeminiProviderError("Gemini returned an invalid evidence grade") from error
+            raise self._error_type(
+                f"{self._provider_label} returned an invalid evidence grade"
+            ) from error
 
     async def answer(
         self,
@@ -125,7 +142,9 @@ class GeminiAgentRuntime(AgentRuntime):
         try:
             return DraftAnswer.model_validate(raw)
         except ValidationError as error:
-            raise GeminiProviderError("Gemini returned an invalid draft answer") from error
+            raise self._error_type(
+                f"{self._provider_label} returned an invalid draft answer"
+            ) from error
 
     async def verify(
         self,
@@ -144,7 +163,9 @@ class GeminiAgentRuntime(AgentRuntime):
         try:
             return AnswerVerification.model_validate(raw)
         except ValidationError as error:
-            raise GeminiProviderError("Gemini returned an invalid verification") from error
+            raise self._error_type(
+                f"{self._provider_label} returned an invalid verification"
+            ) from error
 
     def begin_usage(self) -> None:
         self._usage.set(_UsageAccumulator())
@@ -154,7 +175,7 @@ class GeminiAgentRuntime(AgentRuntime):
         if usage is None or usage.calls == 0:
             return None
         return RuntimeUsage(
-            provider="gemini",
+            provider=self._runtime_provider_name,
             model=self.model_name,
             input_tokens=usage.input_tokens,
             output_tokens=usage.output_tokens,
@@ -187,7 +208,9 @@ class GeminiAgentRuntime(AgentRuntime):
                 return _extract_json_object(result.text)
             except (json.JSONDecodeError, ValueError) as error:
                 last_error = error
-        raise GeminiProviderError(f"Gemini returned invalid {output_label} JSON") from last_error
+        raise self._error_type(
+            f"{self._provider_label} returned invalid {output_label} JSON"
+        ) from last_error
 
     def _record_usage(self, result: GenerationResult) -> None:
         accumulator = self._usage.get()
@@ -203,22 +226,18 @@ class GeminiAgentRuntime(AgentRuntime):
             accumulator.output_tokens,
             result.output_tokens,
         )
-        accumulator.cost_usd = _merge_cost(
-            accumulator.cost_usd,
-            _estimate_cost(self._config, result),
-        )
+        cost = None
+        accumulator.cost_usd = _merge_cost(accumulator.cost_usd, cost)
 
 
-def build_agent_runtime(config: Settings = settings) -> GeminiAgentRuntime | None:
-    if not config.gemini_api_key:
+def build_agent_runtime(config: Settings = settings) -> NvidiaAgentRuntime | None:
+    if not config.nvidia_nim_api_key:
         return None
-    provider = GeminiProvider(
-        config,
-        generation_model=config.gemini_generation_model,
-        timeout_seconds=config.gemini_timeout_seconds,
-        max_attempts=config.gemini_max_attempts,
+    provider = build_generation_provider(config)
+    return NvidiaAgentRuntime(
+        provider,
+        config=config,
     )
-    return GeminiAgentRuntime(provider, config=config)
 
 
 def _plan_prompt(
@@ -250,7 +269,12 @@ def _plan_prompt(
         '"connectToDb MONGODB_URI" or "gateway auth proxy"), not a full sentence. '
         "Choose at most one next tool call. If the evidence is sufficient or another "
         "tool call would not add useful evidence, return a null call.\n"
-        'Return only JSON: {"call": <call object or null>}.'
+        + (
+            "No evidence has been collected yet, so choose a tool call now. "
+            if not evidence and not tool_history
+            else ""
+        )
+        + 'Return only JSON: {"call": <call object or null>}.'
     )
 
 
@@ -381,17 +405,11 @@ def _merge_cost(current: float | None, value: float | None) -> float | None:
 
 
 def _estimate_cost(config: Settings, result: GenerationResult) -> float | None:
-    input_rate = config.gemini_input_cost_per_million_usd
-    output_rate = config.gemini_output_cost_per_million_usd
-    if input_rate is None or output_rate is None:
-        return None
-    if result.input_tokens is None or result.output_tokens is None:
-        return None
-    return (result.input_tokens * input_rate + result.output_tokens * output_rate) / 1_000_000
+    return None
 
 
 __all__ = [
-    "GeminiAgentRuntime",
+    "NvidiaAgentRuntime",
     "RuntimeUsage",
     "build_agent_runtime",
 ]

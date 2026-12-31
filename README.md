@@ -8,8 +8,8 @@ This repository is being migrated to a production-oriented, multi-source agentic
 - FastAPI skeleton is under `apps/api`; Next.js shell is under `apps/client`.
 - Docker Compose includes API, worker, client, Postgres, Redis, and RabbitMQ.
 - Initial migration and basic health endpoints are present.
-- Phase 1 Gemini dense retrieval and independent judging are implemented, but the
-  40-question baseline is blocked by Gemini HTTP 429 on the judge.
+- Phase 1 dense retrieval and independent judging use the configured embedding
+  provider and NVIDIA NIM for generation and judging.
 - Phases 2–5 implement AST-aware code ingestion, hybrid retrieval, a symbol/call
   graph, and opt-in public GitHub issue, pull-request, comment, commit, and changed-file
   history indexing/search. Provider-backed quality evaluation remains deferred.
@@ -30,9 +30,8 @@ This repository is being migrated to a production-oriented, multi-source agentic
   readiness and the client `/login` page passed in standalone containers against
   the Docker dependencies. The full Compose stack has not yet been run in this
   final validation.
-- Current providers are Mistral `mistral-embed` at 1,024 dimensions for
-  retrieval embeddings and Gemini `gemini-3.1-flash-lite` for chat generation and
-  judging. `gemini-2.5-flash` is retired for new API users. The latest live
+- Current providers are Jina `jina-code-embeddings-0.5b` for retrieval embeddings
+  and NVIDIA NIM for chat generation and judging. The latest live
   BlogApplication E2E completed ingestion in 20.58 s and chat in 75.38 s with 2
   citations and recorded usage (`13,496` input / `405` output tokens). The
   backend suite now totals 107 tests.
@@ -58,7 +57,7 @@ stop both services in one command:
 ```
 
 That runner authenticates, indexes the repository through the worker, streams a
-grounded Gemini answer, verifies the cited source, reloads the conversation,
+grounded NVIDIA NIM answer, verifies the cited source, reloads the conversation,
 submits feedback, and removes the E2E repository by default; the temporary
 account remains. Use `infra\scripts\e2e_gemini.py` directly when the API and
 worker are already running. Both timings are single local measurements, not
@@ -112,8 +111,6 @@ for token policy, source limits, and remaining controls.
 ## Evaluation
 
 The fixture dataset and runner are documented in [`eval/README.md`](eval/README.md).
-The Phase 1 baseline is intentionally not fabricated: see [`docs/RESULTS.md`](docs/RESULTS.md)
-for the Gemini quota blocker and live smoke-test results. Configuration A-F
-comparative quality remains unmeasured even though live Gemini chat is now
-verified. Ingestion boundaries and known limitations are documented in
+See [`docs/RESULTS.md`](docs/RESULTS.md) for evaluation results and live
+smoke-test evidence. Ingestion boundaries and known limitations are documented in
 [`docs/SECURITY.md`](docs/SECURITY.md).
